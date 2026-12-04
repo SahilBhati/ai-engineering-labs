@@ -52,7 +52,8 @@ Build the page, take **one** desktop screenshot (1440–1600 px wide), and look.
 
 ## 6. Score and fix
 
-Score the screenshot with `references/rubric.md` (visual, 10 criteria) and
+Run `node scripts/contrast.mjs <file>` (measured color checks), then score
+the screenshot with `references/rubric.md` (visual, 10 criteria) and
 the page's steps or sections with the cognitive benchmark in
 `references/cognition.md` (C1–C10). Fix the three highest-impact issues across
 both, look once more, score again. Stop when visual averages ≥ 4 with no

@@ -16,7 +16,9 @@ page's job, audience, primary action), and optionally reference sites.
 2. For each reference site: get its real navigation links from the rendered DOM
    (see `screenshots.md`), capture the home page and each top-level section at
    1600 px, and note 5–8 concrete patterns. Borrow patterns, never branding.
-3. Capture the target at 1600 px, full height. Look at it once.
+3. Run `node .claude/skills/ux/scripts/contrast.mjs <target file>` and keep its
+   output for the Color score. Capture the target at 1600 px, full height, plus
+   one crop at 100% zoom of a card and a control. Look at them once.
 4. Score all 10 visual criteria with one line of evidence each, and run the
    cognitive benchmark (C1–C10) on every step or section, reporting the pass rate. Read the page
    source when a score depends on something you can't see (tokens, contrast

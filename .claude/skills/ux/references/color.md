@@ -9,7 +9,9 @@
   `--accent`, `--danger`). Components use semantic tokens only. Dark mode
   redefines only the semantic layer.
 - **Tinted neutrals**: give grays a slight hint of the accent hue (chroma
-  0.005–0.02). Pure gray looks dead next to a colored accent.
+  0.005–0.02). Pure gray looks dead next to a colored accent. Keep the tint
+  lowest on the largest areas (page background): a tinted page plus tinted
+  cards plus tinted text reads as one gloomy band.
 - **One accent**, used for the primary action, links, current location and key
   numbers. Keep it under ~10% of the screen. Status colors (success, warning,
   danger) are separate from the accent.
@@ -23,6 +25,14 @@
   preferred. Use as a second check.
 - To fix contrast in OKLCH, change **L** only; chroma barely matters.
 - Muted text still needs 4.5:1. "Subtle" that fails contrast is unreadable.
+- Muted is for helper text (captions, metadata), never for paragraphs the
+  reader must read. Prose uses ink.
+- Control edges (input borders, slider tracks, toggles) need ≥ 3:1 against
+  their background (WCAG 1.4.11). Give them their own token, `--line-strong`;
+  keep `--line` for dividers.
+- Separate layers by lightness steps big enough to see (house minimum: surface
+  vs page 1.15:1), or add a border. A 1.05–1.10 step alone disappears.
+- Check all of this with `scripts/contrast.mjs`, not by eye.
 
 ## Dark mode
 
