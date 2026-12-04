@@ -1,10 +1,11 @@
+@import url(fonts/fonts.css);
 /* Layout idea: full-width sections split by rules; a wide header and hero, then
    numbered tile grids with shared borders. One teal accent, mono for labels and numbers. */
 :root{
   --bg:#f5f7f6; --surface:#ffffff; --ink:#121a18; --muted:#5a6865;
   --line:#dbe3e1; --accent:#0d6b63; --accent-ink:#ffffff; --hot:#b4530b;
-  --font-body:system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono:ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --font-body:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono:"JetBrains Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark){
@@ -92,7 +93,7 @@ section.band:last-of-type{border-bottom:0}
 
 /* plain pages */
 .page-head{display:flex; flex-direction:column; gap:14px; max-width:70ch}
-.prose-page{display:flex; flex-direction:column; gap:16px; max-width:65ch; font-size:1.05rem}
+.prose-page{display:flex; flex-direction:column; gap:16px; max-width:65ch; font-size:1.125rem; line-height:1.65}
 
 footer.site{border-top:1px solid var(--line); color:var(--muted); font-size:.88rem}
 footer.site{margin-top:auto}
