@@ -8,8 +8,8 @@
 <style>
 /* Layout idea: one step per screen. A big visual you control, two sentences, Next. */
 :root{
-  --bg:#f3f5f4; --surface:#ffffff; --ink:#16201e; --muted:#5c6a67;
-  --line:#d3dcda; --neg:#b42318; --accent:#0f6e66; --hot:#c2570c; --cool:#2f5fb3;
+  --bg:#f6f7f9; --surface:#ffffff; --ink:#1b1e22; --muted:#545b64;
+  --line:#cdd2d9; --line-strong:#7d8590; --neg:#b42318; --accent:#0f6e66; --hot:#c2570c; --cool:#2f5fb3;
   --font-display:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-body:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono:"JetBrains Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
@@ -17,13 +17,13 @@
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0f1514; --surface:#172020; --ink:#e2ebe9; --muted:#9aaaa6;
-    --line:#2b3836; --neg:#f2786d; --accent:#4cc2b4; --hot:#f29a50; --cool:#7fa6ee; color-scheme: dark;
+    --bg:#0e1013; --surface:#1d2126; --ink:#e8eaed; --muted:#a0a8b2;
+    --line:#3a414a; --line-strong:#6b7480; --neg:#f2786d; --accent:#4cc2b4; --hot:#f29a50; --cool:#7fa6ee; color-scheme: dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0f1514; --surface:#172020; --ink:#e2ebe9; --muted:#9aaaa6;
-  --line:#2b3836; --neg:#f2786d; --accent:#4cc2b4; --hot:#f29a50; --cool:#7fa6ee; color-scheme: dark;
+  --bg:#0e1013; --surface:#1d2126; --ink:#e8eaed; --muted:#a0a8b2;
+  --line:#3a414a; --line-strong:#6b7480; --neg:#f2786d; --accent:#4cc2b4; --hot:#f29a50; --cool:#7fa6ee; color-scheme: dark;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -36,7 +36,7 @@ h1{font-size:1.15rem; color:var(--muted)}
 h2{font-size:1.6rem}
 p{margin:0}
 .chapters{display:flex; gap:6px; flex-wrap:wrap}
-.chapters button{font:500 .875rem var(--font-body); padding:6px 10px; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--muted); cursor:pointer}
+.chapters button{font:500 .875rem var(--font-body); padding:6px 10px; border-radius:999px; border:1px solid var(--line-strong); background:var(--surface); color:var(--muted); cursor:pointer}
 .chapters button[aria-current="true"]{border-color:var(--accent); color:var(--accent)}
 .progress{display:flex; gap:3px}
 .progress span{flex:1; height:4px; border-radius:2px; background:var(--line)}
@@ -45,7 +45,7 @@ p{margin:0}
 .step-tag{font:500 .75rem var(--font-mono); letter-spacing:.06em; text-transform:uppercase; color:var(--accent)}
 .say{font-size:1.125rem; line-height:1.65; max-width:65ch}
 .visual{display:flex; flex-direction:column; gap:12px}
-details.deeper{border-top:1px solid var(--line); padding-top:10px; color:var(--muted); font-size:1rem}
+details.deeper{border-top:1px solid var(--line); padding-top:10px; color:var(--ink); font-size:1rem}
 details.deeper summary{cursor:pointer; color:var(--accent); font-weight:500}
 details.deeper p{margin-top:8px}
 .nav{display:flex; gap:8px; justify-content:space-between; align-items:center}
@@ -53,7 +53,7 @@ button{font:500 .95rem var(--font-body); padding:9px 16px; border-radius:8px; bo
 button.ghost{background:transparent; color:var(--accent)}
 button:disabled{opacity:.4; cursor:not-allowed}
 button:focus-visible, input:focus-visible, textarea:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
-.seg{display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; flex-wrap:wrap}
+.seg{display:inline-flex; border:1px solid var(--line-strong); border-radius:8px; overflow:hidden; flex-wrap:wrap}
 .seg button{border:0; border-radius:0; background:transparent; color:var(--muted); padding:7px 12px; font-size:.88rem}
 .seg button[aria-pressed="true"]{background:var(--accent); color:var(--surface)}
 .chips{display:flex; flex-wrap:wrap; gap:6px; align-items:flex-start}
@@ -69,7 +69,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{outline:2px so
 .meter b{display:block; font:600 1.4rem var(--font-mono); font-variant-numeric:tabular-nums}
 .meter span{font-size:.8rem; color:var(--muted)}
 input[type=range]{font:inherit}
-input[type=text]{width:100%; font:1rem var(--font-mono); padding:9px 10px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--ink)}
+input[type=text]{width:100%; font:1rem var(--font-mono); padding:9px 10px; border-radius:8px; border:1px solid var(--line-strong); background:var(--bg); color:var(--ink)}
 input[type=range]{width:100%; accent-color:var(--accent)}
 .lbl{font:500 .875rem var(--font-body); color:var(--muted)}
 svg{max-width:100%; height:auto; display:block}
@@ -99,7 +99,7 @@ canvas{max-width:100%; display:block; border:1px solid var(--line); border-radiu
 .counter{font:500 .9rem var(--font-mono)}
 .q{display:flex; flex-direction:column; gap:6px; border-left:3px solid var(--accent); padding-left:12px}
 .q .tag{font:500 .72rem var(--font-mono); color:var(--accent); text-transform:uppercase; letter-spacing:.05em}
-textarea{width:100%; min-height:84px; font:16px/1.55 var(--font-body); color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:9px 11px; resize:vertical}
+textarea{width:100%; min-height:84px; font:16px/1.55 var(--font-body); color:var(--ink); background:var(--bg); border:1px solid var(--line-strong); border-radius:8px; padding:9px 11px; resize:vertical}
 .saved{font:500 .8125rem var(--font-body); color:var(--muted)}
 .pill{font:500 .76rem var(--font-mono); padding:3px 9px; border-radius:999px; border:1px solid var(--line); color:var(--muted)}
 .pill.ok{border-color:var(--accent); color:var(--accent)}
@@ -146,7 +146,7 @@ textarea{width:100%; min-height:84px; font:16px/1.55 var(--font-body); color:var
 .topbar{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:nowrap}
 .topbar h1{flex:1; min-width:0}
 .tb-actions{display:flex; gap:6px; flex:none}
-.tb-actions button{padding:6px 10px; font-size:.8rem; background:transparent; border-color:var(--line); color:var(--muted)}
+.tb-actions button{padding:6px 10px; font-size:.8rem; background:transparent; border-color:var(--line-strong); color:var(--muted)}
 .tb-actions button:hover{color:var(--ink); border-color:var(--muted)}
 #tocBtn{display:none}
 @media (min-width:1180px){
