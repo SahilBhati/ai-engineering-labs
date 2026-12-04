@@ -28,7 +28,7 @@ const CHECKS = [
   ["line-strong", "surface", 3, "control edges: inputs, slider tracks (WCAG 1.4.11)"],
   ["line-strong", "bg", 3, "control edges: inputs, slider tracks (WCAG 1.4.11)"],
   ["line", "surface", 1.4, "dividers and card edges (house)"],
-  ["surface", "bg", 1.15, "layer step without a border (house)"],
+  ["line", "bg", 1.4, "card edges on the page (house)"],
 ];
 
 let failed = 0;
@@ -43,6 +43,8 @@ for (const file of process.argv.slice(2)) {
         if (fg === "line-strong" && bg === "surface") { failed++; console.log(`  FAIL ${theme.padEnd(5)} --line-strong missing: control edges need their own token at ≥ 3:1 (WCAG 1.4.11)`); }
         continue;
       }
+      // A layer is separated by its border or by a lightness step; either is enough.
+      if (fg === "line" && bg === "bg" && ratio(t.surface, t.bg) >= 1.15) { console.log(`  pass ${theme.padEnd(5)} --surface on --bg  ${ratio(t.surface, t.bg).toFixed(2)} (min 1.15)  layer step instead of a border (house)`); continue; }
       const r = ratio(t[fg], t[bg]);
       const ok = +r.toFixed(2) >= min;
       if (!ok) failed++;

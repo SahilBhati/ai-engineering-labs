@@ -30,8 +30,8 @@
 - Control edges (input borders, slider tracks, toggles) need ≥ 3:1 against
   their background (WCAG 1.4.11). Give them their own token, `--line-strong`;
   keep `--line` for dividers.
-- Separate layers by lightness steps big enough to see (house minimum: surface
-  vs page 1.15:1), or add a border. A 1.05–1.10 step alone disappears.
+- Separate layers with a visible border (house minimum: border vs page 1.4:1)
+  or a lightness step of at least 1.15:1. A 1.05–1.10 step alone disappears.
 - Check all of this with `scripts/contrast.mjs`, not by eye.
 
 ## Dark mode
