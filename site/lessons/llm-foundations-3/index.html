@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LLM Foundations 3: Training, Post-training, Inference Economics</title>
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
 <style>
 /* Layout idea: one step per screen. A big visual you control, two sentences, Next. */
 :root{
   --bg:#f3f5f4; --surface:#ffffff; --ink:#16201e; --muted:#5c6a67;
   --line:#d3dcda; --neg:#b42318; --accent:#0f6e66; --hot:#c2570c; --cool:#2f5fb3;
-  --font-display:system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-body:system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono:ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --font-display:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-body:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono:"JetBrains Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark){
@@ -26,23 +27,25 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg); color:var(--ink); font:16px/1.55 var(--font-body)}
+body{background:var(--bg); color:var(--ink); font:16px/1.6 var(--font-body)}
+svg text, .lbl, .readout, .meter{font-variant-numeric:tabular-nums}
+.vec.readout{font-family:var(--font-body)}
 main{max-width:760px; margin:0 auto; padding:16px 16px 40px; display:flex; flex-direction:column; gap:14px}
 h1,h2{font-family:var(--font-display); font-weight:600; line-height:1.2; margin:0; text-wrap:balance}
 h1{font-size:1.15rem; color:var(--muted)}
 h2{font-size:1.6rem}
 p{margin:0}
 .chapters{display:flex; gap:6px; flex-wrap:wrap}
-.chapters button{font:500 .8rem var(--font-mono); padding:6px 10px; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--muted); cursor:pointer}
+.chapters button{font:500 .875rem var(--font-body); padding:6px 10px; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--muted); cursor:pointer}
 .chapters button[aria-current="true"]{border-color:var(--accent); color:var(--accent)}
 .progress{display:flex; gap:3px}
 .progress span{flex:1; height:4px; border-radius:2px; background:var(--line)}
 .progress span.on{background:var(--accent)}
 .card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px 16px; display:flex; flex-direction:column; gap:14px; min-height:420px}
 .step-tag{font:500 .75rem var(--font-mono); letter-spacing:.06em; text-transform:uppercase; color:var(--accent)}
-.say{font-size:1.05rem; max-width:62ch}
+.say{font-size:1.125rem; line-height:1.65; max-width:65ch}
 .visual{display:flex; flex-direction:column; gap:12px}
-details.deeper{border-top:1px solid var(--line); padding-top:10px; color:var(--muted); font-size:.93rem}
+details.deeper{border-top:1px solid var(--line); padding-top:10px; color:var(--muted); font-size:1rem}
 details.deeper summary{cursor:pointer; color:var(--accent); font-weight:500}
 details.deeper p{margin-top:8px}
 .nav{display:flex; gap:8px; justify-content:space-between; align-items:center}
@@ -67,7 +70,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{outline:2px so
 .meter span{font-size:.8rem; color:var(--muted)}
 input[type=text]{width:100%; font:1rem var(--font-mono); padding:9px 10px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--ink)}
 input[type=range]{width:100%; accent-color:var(--accent)}
-.lbl{font:500 .8rem var(--font-mono); color:var(--muted)}
+.lbl{font:500 .875rem var(--font-body); color:var(--muted)}
 svg{max-width:100%; height:auto; display:block}
 .vec{font:500 .95rem var(--font-mono); background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:10px; overflow-x:auto; white-space:nowrap}
 table.emb{border-collapse:collapse; font:500 .85rem var(--font-mono); width:100%}
@@ -95,8 +98,8 @@ canvas{max-width:100%; display:block; border:1px solid var(--line); border-radiu
 .counter{font:500 .9rem var(--font-mono)}
 .q{display:flex; flex-direction:column; gap:6px; border-left:3px solid var(--accent); padding-left:12px}
 .q .tag{font:500 .72rem var(--font-mono); color:var(--accent); text-transform:uppercase; letter-spacing:.05em}
-textarea{width:100%; min-height:84px; font:15px/1.5 var(--font-body); color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:9px 11px; resize:vertical}
-.saved{font:500 .76rem var(--font-mono); color:var(--muted)}
+textarea{width:100%; min-height:84px; font:16px/1.55 var(--font-body); color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:9px 11px; resize:vertical}
+.saved{font:500 .8125rem var(--font-body); color:var(--muted)}
 .pill{font:500 .76rem var(--font-mono); padding:3px 9px; border-radius:999px; border:1px solid var(--line); color:var(--muted)}
 .pill.ok{border-color:var(--accent); color:var(--accent)}
 .pill.warn{border-color:var(--hot); color:var(--hot)}
@@ -189,7 +192,7 @@ html[data-dir="back"]::view-transition-new(lesson-card){animation-name:ael-in-ba
 .panel .duo{display:grid; grid-template-columns:1fr 1fr; gap:12px}
 .panel .duo > div{display:flex; flex-direction:column; gap:4px}
 .panel .duo b{font-size:.875rem}
-.crumbs{font:500 .85rem var(--font-mono);color:var(--muted)}.crumbs a{color:var(--accent)}footer.lesson{max-width:760px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:.875rem}footer.lesson a{color:var(--accent)}@media (min-width:1180px){footer.lesson{grid-column:2;max-width:1120px;margin:0;padding:0 48px 32px}html.toc-collapsed footer.lesson{grid-column:1;max-width:1240px;padding-inline:64px}}</style>
+.crumbs{font:500 .875rem var(--font-body);color:var(--muted)}.crumbs a{color:var(--accent)}footer.lesson{max-width:760px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:.875rem}footer.lesson a{color:var(--accent)}@media (min-width:1180px){footer.lesson{grid-column:2;max-width:1120px;margin:0;padding:0 48px 32px}html.toc-collapsed footer.lesson{grid-column:1;max-width:1240px;padding-inline:64px}}</style>
 <script>(function(){var r=document.documentElement;try{var t=localStorage.getItem("ael-theme");if(t)r.dataset.theme=t;else if(r.dataset.defaultTheme)r.dataset.theme=r.dataset.defaultTheme;if(localStorage.getItem("ael-toc")==="0")r.classList.add("toc-collapsed");}catch(e){}})();</script>
 </head>
 <body>
@@ -279,7 +282,7 @@ add("R","Where Lesson 2 left off",
   const frame = (p, gen) => { // gen = tokens generated before this pass; p = 0..1 through the pass (1 = finished)
     const seq = PROMPT.concat(CONT.slice(0, gen)), newTok = CONT[gen], inN = gen === 0 ? PROMPT.length : 1;
     const blk = ph(p,0,0.3), lg = ph(p,0.3,0.5), smp = ph(p,0.5,0.62), fly = ph(p,0.62,0.88), kv = ph(p,0.05,0.3);
-    let s = '<svg viewBox="0 0 720 230" style="max-width:760px" role="img" aria-label="One pass: sequence through the blocks, logits, a sampled token appended, and the KV cache growing"><g style="font:500 11px var(--font-mono)">';
+    let s = '<svg viewBox="0 0 720 230" style="max-width:760px" role="img" aria-label="One pass: sequence through the blocks, logits, a sampled token appended, and the KV cache growing"><g style="font:500 12px var(--font-body)">';
     s += '<text x="10" y="31" style="fill:var(--muted)">text</text>';
     seq.forEach((t,i)=>{ const isIn = i >= seq.length - inN && p < 1 && p > 0;
       s += '<rect x="'+chipX(i)+'" y="14" width="58" height="26" rx="6" style="fill:var(--surface);stroke:'+(isIn?'var(--accent)':'var(--line)')+'" stroke-width="'+(isIn?2:1)+'"/><text x="'+(chipX(i)+29)+'" y="31" text-anchor="middle" style="fill:var(--ink)">'+esc(t)+'</text>'; });
@@ -348,7 +351,7 @@ function nnSVG(cols, edges, prog, opts){
   const span = 1/(cols.length*2-1); // time slices: col0, edges0, col1, edges1, col2
   const colReveal = c => Math.max(0, Math.min(1, (prog - c*2*span)/span));
   const edgeReveal = c => Math.max(0, Math.min(1, (prog - (c*2+1)*span)/span));
-  let s = '<svg viewBox="0 0 '+W+' '+(H+20)+'" style="max-width:'+W+'px;width:100%" role="img" aria-label="Neurons in columns; activity flows left to right"><g style="font:500 11px var(--font-mono)">';
+  let s = '<svg viewBox="0 0 '+W+' '+(H+20)+'" style="max-width:'+W+'px;width:100%" role="img" aria-label="Neurons in columns; activity flows left to right"><g style="font:500 12px var(--font-body)">';
   cols.forEach((c,ci)=> s += '<text x="'+colX[ci]+'" y="16" text-anchor="middle" style="fill:var(--muted)">'+c.title+'</text>');
   edges.forEach(([c,i,j,w])=>{
     const x1 = colX[c]+16, y1 = yOf(c,i), x2 = colX[c+1]-16, y2 = yOf(c+1,j), src = cols[c].nodes[i].a, t = edgeReveal(c);
@@ -383,7 +386,7 @@ add("3.1","Every position in a text is a training example",
   const sL = slider("tl","length of a text (tokens)",4,4000,1,4), cnt = el("p",{class:"lbl"});
   const draw = (t) => { // t: 0..3 = how many examples revealed (fractional = the current one sliding in)
     const k = Math.min(3, Math.floor(t)), f = t - k;
-    let s = '<svg viewBox="0 0 520 96" style="max-width:600px" role="img" aria-label="A sentence; a window grows over it and the next token is the answer"><g style="font:500 13px var(--font-mono)">';
+    let s = '<svg viewBox="0 0 520 96" style="max-width:600px" role="img" aria-label="A sentence; a window grows over it and the next token is the answer"><g style="font:500 14px var(--font-body)">';
     const X = i => 20 + i*120, cur = Math.min(2, k);
     TRAIN.forEach((w,i)=>{ const inCtx = t > 0 && i <= cur, ans = t > 0 && i === cur + 1;
       s += '<rect x="'+X(i)+'" y="30" width="104" height="32" rx="7" style="fill:'+(ans?'var(--hot)':'var(--surface)')+';fill-opacity:'+(ans?0.15:1)+';stroke:'+(ans?'var(--hot)':inCtx?'var(--accent)':'var(--line)')+'" stroke-width="'+(ans||inCtx?2:1)+'"/><text x="'+(X(i)+52)+'" y="51" text-anchor="middle" style="fill:'+(ans?'var(--hot)':'var(--ink)')+'">'+w+'</text>'; });
@@ -419,10 +422,10 @@ add("3.1","Loss: how surprised the model was by the right answer",
   const wrap = el("div",{style:"display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start"});
   const curve = el("div",{style:"flex:1 1 300px;min-width:0"}), right = el("div",{style:"flex:1 1 280px;display:flex;flex-direction:column;gap:8px"});
   wrap.append(curve, right);
-  const work = el("div",{class:"vec",style:"white-space:normal;font-size:.85rem"});
+  const work = el("div",{class:"vec readout",style:"white-space:normal;font-size:.85rem"});
   const drawCurve = (pc) => { // −ln p from p = 0.01 to 1, with the current point
     const W = 340, H = 210, L = 40, B = 180, X = p => L + p*(W-L-12), Yp = y => B - y/4.8*(B-14);
-    let s = '<svg viewBox="0 0 '+W+' '+H+'" style="max-width:420px" role="img" aria-label="Loss curve: minus log of the probability of the correct token"><g style="font:500 10px var(--font-mono)">';
+    let s = '<svg viewBox="0 0 '+W+' '+H+'" style="max-width:420px" role="img" aria-label="Loss curve: minus log of the probability of the correct token"><g style="font:500 11px var(--font-body)">';
     s += '<path d="M'+L+' 14 V'+B+' H'+(W-8)+'" style="stroke:var(--line);fill:none"/>';
     let d = ''; for(let i=1;i<=100;i++){ const p = i/100; d += (i===1?'M':'L') + X(p).toFixed(1) + ' ' + Yp(-Math.log(p)).toFixed(1) + ' '; }
     s += '<path d="'+d+'" style="stroke:var(--accent);fill:none" stroke-width="2.5"/>';
@@ -469,7 +472,7 @@ add("3.1","The causal mask: no peeking at the answer",
     const sc = S[r].map((x,j)=> j > r ? x - 12*m : x); return softmax(sc); };
   const draw = (m) => {
     const C = 74, X0 = 110, Y0 = 46;
-    let s = '<svg viewBox="0 0 580 '+(Y0 + 4*C + 30)+'" style="max-width:620px" role="img" aria-label="Attention grid: rows look at columns; the mask hides the upper-right triangle"><g style="font:500 11px var(--font-mono)">';
+    let s = '<svg viewBox="0 0 580 '+(Y0 + 4*C + 30)+'" style="max-width:620px" role="img" aria-label="Attention grid: rows look at columns; the mask hides the upper-right triangle"><g style="font:500 12px var(--font-body)">';
     s += '<text x="'+(X0+2*C)+'" y="14" text-anchor="middle" style="fill:var(--muted)">looks at →</text>';
     TRAIN.forEach((w,j)=>{ s += '<text x="'+(X0+j*C+C/2)+'" y="34" text-anchor="middle" style="fill:var(--ink)">'+w+'</text>'; });
     TRAIN.forEach((w,i)=>{ s += '<text x="'+(X0-10)+'" y="'+(Y0+i*C+C/2+4)+'" text-anchor="end" style="fill:var(--ink)">'+w+'</text>';
@@ -506,11 +509,11 @@ add("3.1","Scale: about 6 operations per parameter per token",
   const sg = seg("Model size", [["8","8B"],["70","70B"],["405","405B"]], m);
   const sT = slider("ttok","training tokens (trillions)",1,20,0.1,15.6), sG = slider("tgpu","H100 GPUs",1024,16384,1024,16384);
   const MFU = 0.40; // Llama 3 405B reported 38–43% BF16 model FLOPs utilization
-  const pic = el("div"), meters = el("div",{class:"meters"}), work = el("div",{class:"vec",style:"white-space:normal;font-size:.85rem"});
+  const pic = el("div"), meters = el("div",{class:"meters"}), work = el("div",{class:"vec readout",style:"white-space:normal;font-size:.85rem"});
   let shownG = 16384, stop = ()=>{};
   const drawPic = (g, days) => {
     const sq = Math.round(g/256); // one square = 256 GPUs
-    let s = '<svg viewBox="0 0 640 150" style="max-width:760px" role="img" aria-label="GPU squares and a bar of training days"><g style="font:500 10px var(--font-mono)">';
+    let s = '<svg viewBox="0 0 640 150" style="max-width:760px" role="img" aria-label="GPU squares and a bar of training days"><g style="font:500 11px var(--font-body)">';
     s += '<text x="0" y="12" style="fill:var(--muted)">GPUs in one training job (each square = 256 H100s)</text>';
     for(let i=0;i<64;i++){ const x = (i%32)*19, y = 20 + Math.floor(i/32)*19, on = i < sq;
       s += '<rect x="'+x+'" y="'+y+'" width="16" height="16" rx="2" style="fill:'+(on?'var(--accent)':'var(--bg)')+';fill-opacity:'+(on?0.75:1)+';stroke:'+(on?'var(--accent)':'var(--line)')+'"/>'; }
@@ -587,7 +590,7 @@ add("3.2","Supervised fine-tuning: same loss, curated answers",
   const draw = (p) => {
     const counted = i => mode === "all" ? i > 0 : T[i][1] === "a";
     const at = Math.floor(p*T.length);
-    let s = '<svg viewBox="0 0 700 150" style="max-width:760px" role="img" aria-label="A templated conversation; a scanner scores each token, only answer tokens count"><g style="font:500 10px var(--font-mono)">';
+    let s = '<svg viewBox="0 0 700 150" style="max-width:760px" role="img" aria-label="A templated conversation; a scanner scores each token, only answer tokens count"><g style="font:500 11px var(--font-body)">';
     let x = 4, y = 14; const pos = [];
     T.forEach(([t],i)=>{ const w = Math.max(30, t.length*7 + 12); if(x + w > 696){ x = 4; y += 62; } pos.push([x,y,w]); x += w + 4; });
     T.forEach(([t,k],i)=>{ const [x,y,w] = pos[i], done = i < at || p >= 1, c = counted(i);
@@ -619,14 +622,14 @@ add("3.2","Preference tuning: learn from a better and a worse answer",
   const sm = seg("Method", [["rlhf","RLHF: reward model + RL"],["dpo","DPO: direct loss"]], meth);
   const flow = el("div");
   const tr = el("button",{class:"ghost"},"Train on this pair"), rst = el("button",{class:"ghost"},"Reset");
-  const pair = el("div",{class:"visual",style:"gap:6px"}), pic = el("div"), out = el("div",{class:"vec",style:"white-space:normal;font-size:.85rem"});
+  const pair = el("div",{class:"visual",style:"gap:6px"}), pic = el("div"), out = el("div",{class:"vec readout",style:"white-space:normal;font-size:.85rem"});
   pair.innerHTML = '<div class="lbl">Prompt: What is a river bank?</div>' +
     '<div class="box" style="border-color:var(--cool)"><span class="lbl" style="color:var(--cool)">chosen ✓</span> The land along the edge of a river.</div>' +
     '<div class="box" style="border-color:var(--neg)"><span class="lbl" style="color:var(--neg)">rejected ✕</span> A bank where you can open a river account.</div>';
   const sig = x => 1/(1+Math.exp(-x));
   const draw = (mg) => { // mg = how far apart the model now scores chosen vs rejected (log-probability gap vs the starting model)
     const P = sig(mg), loss = -Math.log(P), up = mg/2, dn = -mg/2, W = 600, mid = 300, k = 50;
-    let s = '<svg viewBox="0 0 '+W+' 118" style="max-width:700px" role="img" aria-label="Chosen answer pushed up, rejected pushed down"><g style="font:500 11px var(--font-mono)">';
+    let s = '<svg viewBox="0 0 '+W+' 118" style="max-width:700px" role="img" aria-label="Chosen answer pushed up, rejected pushed down"><g style="font:500 12px var(--font-body)">';
     s += '<line x1="'+mid+'" y1="4" x2="'+mid+'" y2="74" style="stroke:var(--line)"/><text x="'+mid+'" y="90" text-anchor="middle" style="fill:var(--muted)">starting model (SFT)</text>';
     s += '<text x="0" y="24" style="fill:var(--ink)">chosen</text><rect x="'+mid+'" y="12" width="'+(up*k).toFixed(1)+'" height="18" rx="3" style="fill:var(--cool)"/><text x="'+(mid+up*k+6).toFixed(1)+'" y="25" style="fill:var(--cool)">'+(up>0?'+':'')+up.toFixed(2)+'</text>';
     s += '<text x="0" y="58" style="fill:var(--ink)">rejected</text><rect x="'+(mid+dn*k).toFixed(1)+'" y="46" width="'+(-dn*k).toFixed(1)+'" height="18" rx="3" style="fill:var(--neg)"/><text x="'+(mid+dn*k-6).toFixed(1)+'" y="59" text-anchor="end" style="fill:var(--neg)">'+dn.toFixed(2)+'</text>';
@@ -640,7 +643,7 @@ add("3.2","Preference tuning: learn from a better and a worse answer",
     const B = (i,t,hot) => { const x = i*142; return '<rect x="'+x+'" y="10" width="124" height="34" rx="6" style="fill:var(--bg);stroke:'+(hot?'var(--hot)':'var(--line)')+'"/><text x="'+(x+62)+'" y="31" text-anchor="middle" style="fill:var(--ink)">'+t+'</text>'; };
     const A = i => { const x = i*142 + 124; return '<path d="M'+x+' 27 h12" style="stroke:var(--muted)"/><path d="M'+(x+16)+' 27 l-5 -4 v8 z" style="fill:var(--muted)"/>'; };
     const steps = meth === "rlhf" ? ["preference pairs","train reward model","model writes answers","reward scores them","RL update"] : ["preference pairs","pair loss (−ln σ)","update model"];
-    let s = '<svg viewBox="0 0 700 54" style="max-width:760px" role="img" aria-label="Pipeline of the chosen method"><g style="font:500 10px var(--font-mono)">';
+    let s = '<svg viewBox="0 0 700 54" style="max-width:760px" role="img" aria-label="Pipeline of the chosen method"><g style="font:500 11px var(--font-body)">';
     steps.forEach((t,i)=>{ s += B(i, t, i === steps.length-1); if(i < steps.length-1) s += A(i); });
     flow.innerHTML = s + '</g></svg>';
   };
@@ -663,14 +666,14 @@ add("3.3","Two latencies you can feel: TTFT and TPOT",
  v=>{
   const sp = slider("lp","prompt tokens",100,32000,100,4000), so = slider("lo","output tokens",10,2000,10,400);
   const play = el("button",{class:"ghost"},"▶ Stream the response");
-  const tl = el("div"), stream = el("div",{class:"vec",style:"white-space:normal;min-height:3.2em"}), out = el("div",{class:"meters"}), work = el("div",{class:"vec",style:"white-space:normal;font-size:.85rem"}), guess = el("p",{class:"lbl"});
+  const tl = el("div"), stream = el("div",{class:"vec readout",style:"white-space:normal;min-height:3.2em"}), out = el("div",{class:"meters"}), work = el("div",{class:"vec readout",style:"white-space:normal;font-size:.85rem"}), guess = el("p",{class:"lbl"});
   let stop = ()=>{};
   const WORDS = "flooded after heavy rain last night , and the water reached the road by morning .".split(" ");
   const c = () => serve({m:"70b", gpus:2, wbits:16, B:1, p:+sp.inp.value, n:+so.inp.value});
   const frame = (t) => { // t: 0..1 of the request's real duration, played back in 4 s
     const r = c(), n = +so.inp.value, tot = r.e2e, now = t*tot, W = 640, X = s => 10 + (s/tot)*(W-20);
     const got = now < r.ttft ? 0 : Math.min(n, 1 + Math.floor((now - r.ttft)/r.tick + 1e-9));
-    let s = '<svg viewBox="0 0 '+W+' 92" style="max-width:760px" role="img" aria-label="Timeline: wait for the first token, then tokens arrive one per tick"><g style="font:500 10px var(--font-mono)">';
+    let s = '<svg viewBox="0 0 '+W+' 92" style="max-width:760px" role="img" aria-label="Timeline: wait for the first token, then tokens arrive one per tick"><g style="font:500 11px var(--font-body)">';
     s += '<rect x="10" y="22" width="'+(X(r.ttft)-10).toFixed(1)+'" height="26" rx="2" style="fill:var(--accent);fill-opacity:.8"/>';
     s += '<text x="10" y="14" style="fill:var(--accent)">TTFT '+ms(r.ttft)+'</text>';
     const ticks = Math.min(80, n - 1), each = (n - 1)/Math.max(1, ticks);
@@ -719,7 +722,7 @@ add("3.3","Batching: more tokens per second, each user a bit slower",
     const tpsMax = Math.max(...pts.map(([,r])=>r.tps)), tickMax = Math.max(...pts.map(([,r])=>r.tick));
     const one = (key, max, label, fmt, col) => {
       const Y = y => BOT - y/max*(BOT-T);
-      let s = '<svg viewBox="0 0 '+W+' '+H+'" style="max-width:420px" role="img" aria-label="'+label+' as batch size grows"><g style="font:500 10px var(--font-mono)">';
+      let s = '<svg viewBox="0 0 '+W+' '+H+'" style="max-width:420px" role="img" aria-label="'+label+' as batch size grows"><g style="font:500 11px var(--font-body)">';
       if(fit < XMAX) s += '<rect x="'+X(Math.max(1,fit)+0.5).toFixed(1)+'" y="'+T+'" width="'+(X(XMAX)-X(Math.max(1,fit)+0.5)).toFixed(1)+'" height="'+(BOT-T)+'" style="fill:var(--neg);fill-opacity:.12"/><text x="'+(X(XMAX)-4)+'" y="'+(BOT-6)+'" text-anchor="end" style="fill:var(--neg)">KV doesn\'t fit</text>';
       s += '<path d="M'+L+' '+T+' V'+BOT+' H'+(W-R)+'" style="stroke:var(--line);fill:none"/>';
       let d = '', d2 = ''; pts.forEach(([b,r])=>{ const seg = X(b).toFixed(1) + ' ' + Y(r[key]).toFixed(1) + ' ';
@@ -761,13 +764,13 @@ add("3.3","Why output tokens cost more than input tokens",
  v=>{
   const sB = slider("ob","users decoding together",1,219,1,1);
   const play = el("button",{class:"ghost"},"▶ Run 1,500 in, 500 out");
-  const pic = el("div"), out = el("div",{class:"meters"}), work = el("div",{class:"vec",style:"white-space:normal;font-size:.85rem"});
+  const pic = el("div"), out = el("div",{class:"meters"}), work = el("div",{class:"vec readout",style:"white-space:normal;font-size:.85rem"});
   const P = 1500, NOUT = 500; let stop = ()=>{};
   const cfg = () => serve({m:"8b", gpus:1, wbits:16, B:+sB.inp.value, p:P, n:NOUT});
   const frame = (t) => { // two lanes, same time axis: prefill eats 1,500 tokens in one block; decode drips 500 tokens
     const r = cfg(), tot = r.ttft + (NOUT-1)*r.tick, W = 640, X = s => 120 + s/tot*(W-130), now = t*tot;
     const inDone = Math.min(P, Math.floor(P*Math.min(1, now/r.ttft))), outDone = t >= 1 ? NOUT : now < r.ttft ? 0 : Math.min(NOUT, 1 + Math.floor((now - r.ttft)/r.tick + 1e-9));
-    let s = '<svg viewBox="0 0 '+W+' 100" style="max-width:760px" role="img" aria-label="Two lanes on one time axis: input tokens in a single block, output tokens one per tick"><g style="font:500 10px var(--font-mono)">';
+    let s = '<svg viewBox="0 0 '+W+' 100" style="max-width:760px" role="img" aria-label="Two lanes on one time axis: input tokens in a single block, output tokens one per tick"><g style="font:500 11px var(--font-body)">';
     s += '<text x="0" y="30" style="fill:var(--ink)">input (prefill)</text><rect x="120" y="16" width="'+Math.max(2, X(r.ttft)-120).toFixed(1)+'" height="22" rx="2" style="fill:var(--accent);fill-opacity:'+(now>0?0.85:0.25)+'"/>';
     s += '<text x="'+(X(r.ttft)+6).toFixed(1)+'" y="31" style="fill:var(--accent)">'+inDone.toLocaleString("en-US")+' / '+P.toLocaleString("en-US")+' tokens in '+ms(r.ttft)+'</text>';
     s += '<text x="0" y="66" style="fill:var(--ink)">output (decode)</text>';
@@ -805,12 +808,12 @@ add("3.3","Cost per million tokens: the GPU bill divided by tokens",
  v=>{
   const sB = slider("cb","users in the batch",1,219,1,1), sU = slider("cu","share of the hour with traffic (%)",5,100,5,100);
   const pr = el("div",{class:"row"}, '<label class="lbl" for="cprice">GPU price, $ per GPU-hour (example, not a quote):</label><input type="number" id="cprice" min="0.1" max="50" step="0.1" value="3.00" style="width:90px;font:1rem var(--font-mono);padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)">');
-  const pic = el("div"), out = el("div",{class:"meters"}), work = el("div",{class:"vec",style:"white-space:normal;font-size:.85rem"});
+  const pic = el("div"), out = el("div",{class:"meters"}), work = el("div",{class:"vec readout",style:"white-space:normal;font-size:.85rem"});
   let stop = ()=>{}, shown = 0;
   const calc = () => { const B = +sB.inp.value, u = +sU.inp.value/100, price = Math.max(0.01, +pr.querySelector("input").value || 0), r = serve({m:"8b", gpus:1, wbits:16, B, p:1500, n:500});
     const perHour = r.tps*3600*u, cost = price/(perHour/1e6); return {B, u, price, r, perHour, cost}; };
   const drawPic = (fill, c) => { // one GPU-hour as a strip: teal = tokens produced, grey = idle time you still pay for
-    let s = '<svg viewBox="0 0 640 84" style="max-width:760px" role="img" aria-label="One GPU-hour: busy share produces tokens, idle share still costs money"><g style="font:500 10px var(--font-mono)">';
+    let s = '<svg viewBox="0 0 640 84" style="max-width:760px" role="img" aria-label="One GPU-hour: busy share produces tokens, idle share still costs money"><g style="font:500 11px var(--font-body)">';
     s += '<text x="0" y="12" style="fill:var(--muted)">one GPU-hour = $'+c.price.toFixed(2)+'</text>';
     s += '<rect x="0" y="20" width="620" height="26" rx="3" style="fill:var(--bg);stroke:var(--line)"/>';
     s += '<rect x="0" y="20" width="'+(620*c.u*fill).toFixed(1)+'" height="26" rx="3" style="fill:var(--accent);fill-opacity:.75"/>';
@@ -839,7 +842,7 @@ add("3.3","Prompt caching: reuse the stored KV prefix",
   let on = "on", edited = false, stop = ()=>{};
   const sg = seg("Prompt caching", [["off","Caching off"],["on","Caching on"]], on);
   const send = el("button",{class:"ghost"},"▶ Send 5 requests"), ed = el("button",{class:"ghost"},"Edit 1st word of system prompt");
-  const pic = el("div"), out = el("div",{class:"meters"}), work = el("div",{class:"vec",style:"white-space:normal;font-size:.85rem"});
+  const pic = el("div"), out = el("div",{class:"meters"}), work = el("div",{class:"vec readout",style:"white-space:normal;font-size:.85rem"});
   const SYS = 2000, USR = 50, NREQ = 5, PER = 2*70e9/(2*GPU.FLOPS), FLOOR = 140e9/(2*GPU.BW); // prefill seconds per token, 70B on 2 H100s; FLOOR = one read of all weights
   const pre = c => Math.max(c*PER, FLOOR);
   const BASE = 3, WRITE = 1.25, READ = 0.1; // Claude Sonnet 4.6 example: $3/MTok input; cache write 1.25×, read 0.1×
@@ -850,7 +853,7 @@ add("3.3","Prompt caching: reuse the stored KV prefix",
     return {comp, cost, ttft, noCost: NREQ*(SYS+USR)*BASE/1e6}; };
   const frame = (t) => { // requests arrive one by one; each row: prefix blocks + suffix block
     const c = calc(), W = 700, X0 = 80, BW = 440;
-    let s = '<svg viewBox="0 0 '+W+' 214" style="max-width:760px" role="img" aria-label="Five requests: the shared prefix is computed once and then read from the cache"><g style="font:500 10px var(--font-mono)">';
+    let s = '<svg viewBox="0 0 '+W+' 214" style="max-width:760px" role="img" aria-label="Five requests: the shared prefix is computed once and then read from the cache"><g style="font:500 11px var(--font-body)">';
     s += '<text x="'+X0+'" y="12" style="fill:var(--muted)">system prompt: 2,000 tokens (8 blocks of 250)</text><text x="'+(X0+BW+8)+'" y="12" style="fill:var(--muted)">user: 50</text>';
     for(let i=0;i<NREQ;i++){ const y = 22 + i*36, show = Math.max(0, Math.min(1, t*NREQ - i)); if(show <= 0) continue;
       const hit = on === "on" && i > 0 && !(edited && i === 1), miss = !hit;
@@ -895,7 +898,7 @@ add("3.3","Quantization: fewer bytes per weight",
   const cfg = (b, B) => serve({m:"70b", gpus:2, wbits:+b, B, p:P, n:NOUT});
   const drawPic = (wGB, fit) => { // two GPUs side by side; weights at the bottom, request tiles above, dashed 92% line
     const PX = 2.6, top = 20, h = 80*PX, bot = top + h, gW = 150, perG = wGB/2, tile = cfg(bits,1).reqKV/1e9/2;
-    let s = '<svg viewBox="0 0 640 '+(bot+28)+'" style="max-width:760px" role="img" aria-label="GPU memory: weights shrink with precision; freed space fills with request caches"><g style="font:500 10px var(--font-mono)">';
+    let s = '<svg viewBox="0 0 640 '+(bot+28)+'" style="max-width:760px" role="img" aria-label="GPU memory: weights shrink with precision; freed space fills with request caches"><g style="font:500 11px var(--font-body)">';
     for(let k=0;k<2;k++){ const x = 20 + k*190;
       s += '<text x="'+(x+gW/2)+'" y="12" text-anchor="middle" style="fill:var(--muted)">GPU '+(k+1)+' · 80 GB</text><rect x="'+x+'" y="'+top+'" width="'+gW+'" height="'+h+'" rx="4" style="fill:var(--bg);stroke:var(--ink)"/>';
       s += '<rect x="'+x+'" y="'+(bot - perG*PX).toFixed(1)+'" width="'+gW+'" height="'+(perG*PX).toFixed(1)+'" style="fill:var(--muted);fill-opacity:.45"/><text x="'+(x+gW/2)+'" y="'+(bot - perG*PX/2 + 4).toFixed(1)+'" text-anchor="middle" style="fill:var(--ink)">weights '+perG.toFixed(1)+' GB</text>';
@@ -931,12 +934,12 @@ add("3.3","Lab: size a deployment",
   const sB = slider("xb","users in the batch",1,512,1,8), sP = slider("xp","prompt tokens",100,32000,100,2000), sO = slider("xo","output tokens",10,4000,10,500);
   const pr = el("div",{class:"row"}, '<label class="lbl" for="xprice">$ per GPU-hour (example, edit it):</label><input type="number" id="xprice" min="0.1" max="50" step="0.1" value="3.00" style="width:90px;font:1rem var(--font-mono);padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)">');
   const maxB = el("button",{class:"ghost"},"Set batch to max that fits");
-  const out = el("div",{class:"meters"}), mem = el("div"), work = el("div",{class:"vec",style:"white-space:normal;font-size:.82rem;display:flex;flex-direction:column;gap:4px"}), verdict = el("p",{class:"say",style:"font-size:.95rem"});
+  const out = el("div",{class:"meters"}), mem = el("div"), work = el("div",{class:"vec readout",style:"white-space:normal;font-size:.82rem;display:flex;flex-direction:column;gap:4px"}), verdict = el("p",{class:"say",style:"font-size:.95rem"});
   let stop = ()=>{}, shownUse = 0;
   const cfg = () => serve({m:st.m, gpus:+st.gpus, wbits:+st.wbits, B:+sB.inp.value, p:+sP.inp.value, n:+sO.inp.value});
   const drawMem = (use, r) => { // per-GPU memory bar: weights + caches against 80 GB and the 92% line
     const W = 640, X = gb => 10 + gb/80*(W-20), perW = r.wb/r.G/1e9, kv = +sB.inp.value*r.reqKV/r.G/1e9, total = perW + kv*use;
-    let s = '<svg viewBox="0 0 '+W+' 66" style="max-width:760px" role="img" aria-label="Per-GPU memory: weights plus caches against 80 GB"><g style="font:500 10px var(--font-mono)">';
+    let s = '<svg viewBox="0 0 '+W+' 66" style="max-width:760px" role="img" aria-label="Per-GPU memory: weights plus caches against 80 GB"><g style="font:500 11px var(--font-body)">';
     s += '<text x="10" y="12" style="fill:var(--muted)">memory per GPU: weights '+perW.toFixed(1)+' GB + '+sB.inp.value+' caches '+kv.toFixed(1)+' GB = '+(perW+kv).toFixed(1)+' GB of 80</text>';
     s += '<rect x="10" y="20" width="'+(W-20)+'" height="22" rx="3" style="fill:var(--bg);stroke:var(--line)"/>';
     s += '<rect x="10" y="20" width="'+(Math.min(perW,80)/80*(W-20)).toFixed(1)+'" height="22" style="fill:var(--muted);fill-opacity:.5"/>';
