@@ -9,7 +9,7 @@
 /* Layout idea: one step per screen. A big visual you control, two sentences, Next. */
 :root{
   --bg:#f6f7f9; --surface:#ffffff; --ink:#1b1e22; --muted:#545b64;
-  --line:#cdd2d9; --line-strong:#7d8590; --neg:#b42318; --accent:#0f6e66; --hot:#c2570c; --cool:#2f5fb3;
+  --line:#cdd2d9; --line-strong:#7d8590; --link:#1a56db; --link-ink:#ffffff; --neg:#b42318; --accent:#0f6e66; --hot:#c2570c; --cool:#2f5fb3;
   --font-display:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-body:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono:"JetBrains Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
@@ -18,12 +18,12 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#0e1013; --surface:#1d2126; --ink:#e8eaed; --muted:#a0a8b2;
-    --line:#3a414a; --line-strong:#6b7480; --neg:#f2786d; --accent:#4cc2b4; --hot:#f29a50; --cool:#7fa6ee; color-scheme: dark;
+    --line:#3a414a; --line-strong:#6b7480; --link:#8ab4ff; --link-ink:#0e1013; --neg:#f2786d; --accent:#4cc2b4; --hot:#f29a50; --cool:#7fa6ee; color-scheme: dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0e1013; --surface:#1d2126; --ink:#e8eaed; --muted:#a0a8b2;
-  --line:#3a414a; --line-strong:#6b7480; --neg:#f2786d; --accent:#4cc2b4; --hot:#f29a50; --cool:#7fa6ee; color-scheme: dark;
+  --line:#3a414a; --line-strong:#6b7480; --link:#8ab4ff; --link-ink:#0e1013; --neg:#f2786d; --accent:#4cc2b4; --hot:#f29a50; --cool:#7fa6ee; color-scheme: dark;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -37,25 +37,25 @@ h2{font-size:1.6rem}
 p{margin:0}
 .chapters{display:flex; gap:6px; flex-wrap:wrap}
 .chapters button{font:500 .875rem var(--font-body); padding:6px 10px; border-radius:999px; border:1px solid var(--line-strong); background:var(--surface); color:var(--muted); cursor:pointer}
-.chapters button[aria-current="true"]{border-color:var(--accent); color:var(--accent)}
+.chapters button[aria-current="true"]{border-color:var(--link); color:var(--link)}
 .progress{display:flex; gap:3px}
 .progress span{flex:1; height:4px; border-radius:2px; background:var(--line)}
-.progress span.on{background:var(--accent)}
+.progress span.on{background:var(--link)}
 .card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px 16px; display:flex; flex-direction:column; gap:14px; min-height:420px}
-.step-tag{font:600 .75rem var(--font-body); letter-spacing:.06em; text-transform:uppercase; color:var(--accent)}
+.step-tag{font:600 .75rem var(--font-body); letter-spacing:.06em; text-transform:uppercase; color:var(--link)}
 .say{font-size:1.125rem; line-height:1.65; max-width:65ch}
 .visual{display:flex; flex-direction:column; gap:12px}
 details.deeper{border-top:1px solid var(--line); padding-top:10px; color:var(--ink); font-size:1rem}
-details.deeper summary{cursor:pointer; color:var(--accent); font-weight:500}
+details.deeper summary{cursor:pointer; color:var(--link); font-weight:500}
 details.deeper p{margin-top:8px}
 .nav{display:flex; gap:8px; justify-content:space-between; align-items:center}
-button{font:500 .95rem var(--font-body); padding:9px 16px; border-radius:8px; border:1px solid var(--accent); background:var(--accent); color:var(--surface); cursor:pointer}
-button.ghost{background:transparent; color:var(--accent)}
+button{font:500 .95rem var(--font-body); padding:9px 16px; border-radius:8px; border:1px solid var(--link); background:var(--link); color:var(--surface); cursor:pointer}
+button.ghost{background:transparent; color:var(--link)}
 button:disabled{opacity:.4; cursor:not-allowed}
 button:focus-visible, input:focus-visible, textarea:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
 .seg{display:inline-flex; border:1px solid var(--line-strong); border-radius:8px; overflow:hidden; flex-wrap:wrap}
 .seg button{border:0; border-radius:0; background:transparent; color:var(--muted); padding:7px 12px; font-size:.88rem}
-.seg button[aria-pressed="true"]{background:var(--accent); color:var(--surface)}
+.seg button[aria-pressed="true"]{background:var(--link); color:var(--surface)}
 .chips{display:flex; flex-wrap:wrap; gap:6px; align-items:flex-start}
 .chip{display:inline-flex; flex-direction:column; align-items:center; gap:2px; padding:6px 9px; border-radius:7px; border:1px solid var(--line); background:var(--bg); font:500 .95rem var(--font-mono); cursor:default}
 .chip small{font-size:.68rem; color:var(--muted)}
@@ -69,7 +69,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{outline:2px so
 .meter b{display:block; font:600 1.4rem var(--font-mono); font-variant-numeric:tabular-nums}
 .meter span{font-size:.8rem; color:var(--muted)}
 input[type=text]{width:100%; font:1rem var(--font-mono); padding:9px 10px; border-radius:8px; border:1px solid var(--line-strong); background:var(--bg); color:var(--ink)}
-input[type=range]{width:100%; accent-color:var(--accent)}
+input[type=range]{width:100%; accent-color:var(--link)}
 .lbl{font:500 .875rem var(--font-body); color:var(--muted)}
 svg{max-width:100%; height:auto; display:block}
 .vec{font:500 .95rem var(--font-mono); background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:10px; overflow-x:auto; white-space:nowrap}
@@ -96,8 +96,8 @@ canvas{max-width:100%; display:block; border:1px solid var(--line); border-radiu
 .box.lock{border-color:var(--accent)}
 .flyer{display:inline-block; padding:4px 8px; border-radius:6px; background:var(--hot); color:var(--surface); font:500 .78rem var(--font-mono); transition:transform 250ms cubic-bezier(0.2,0,0,1), opacity 250ms cubic-bezier(0.2,0,0,1)}
 .counter{font:600 .9rem var(--font-body)}
-.q{display:flex; flex-direction:column; gap:6px; border-left:3px solid var(--accent); padding-left:12px}
-.q .tag{font:600 .72rem var(--font-body); color:var(--accent); text-transform:uppercase; letter-spacing:.05em}
+.q{display:flex; flex-direction:column; gap:6px; border-left:3px solid var(--link); padding-left:12px}
+.q .tag{font:600 .72rem var(--font-body); color:var(--link); text-transform:uppercase; letter-spacing:.05em}
 textarea{width:100%; min-height:84px; font:16px/1.55 var(--font-body); color:var(--ink); background:var(--bg); border:1px solid var(--line-strong); border-radius:8px; padding:9px 11px; resize:vertical}
 .saved{font:500 .8125rem var(--font-body); color:var(--muted)}
 .pill{font:600 .76rem var(--font-body); padding:3px 9px; border-radius:999px; border:1px solid var(--line); color:var(--muted)}
@@ -130,9 +130,9 @@ textarea{width:100%; min-height:84px; font:16px/1.55 var(--font-body); color:var
 .toc .gl{font:600 .75rem var(--font-body); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:0 0 4px 10px}
 .toc a{display:flex; gap:8px; padding:5px 10px; border-radius:6px; color:var(--ink); text-decoration:none; line-height:1.35; cursor:pointer; font-size:.875rem}
 .toc a:hover{background:var(--surface)}
-.toc a[aria-current="step"]{background:var(--surface); box-shadow:inset 2px 0 0 var(--accent); color:var(--accent)}
+.toc a[aria-current="step"]{background:var(--surface); box-shadow:inset 2px 0 0 var(--link); color:var(--link)}
 .toc a.seen{color:var(--muted)}
-.toc .n{font:600 .75rem var(--font-body); color:var(--accent); min-width:1.6em}
+.toc .n{font:600 .75rem var(--font-body); color:var(--link); min-width:1.6em}
 .toc .home{font-weight:600; margin-bottom:6px}
 @media (min-width:1180px){
   /* Flexible desktop layout: contents column at the left edge, lesson fills the rest (capped), no fixed offsets. */
@@ -188,11 +188,11 @@ html[data-dir="back"]::view-transition-new(lesson-card){animation-name:ael-in-ba
 .panel.analogy{border-left:3px solid var(--accent)}
 .panel.analogy .panel-l{color:var(--accent)}
 .panel.evidence{border-style:dashed}
-.panel a, .deeper a{color:var(--accent)}
+.panel a, .deeper a{color:var(--link)}
 .panel .duo{display:grid; grid-template-columns:1fr 1fr; gap:12px}
 .panel .duo > div{display:flex; flex-direction:column; gap:4px}
 .panel .duo b{font-size:.875rem}
-.crumbs{font:500 .875rem var(--font-body);color:var(--muted)}.crumbs a{color:var(--accent)}footer.lesson{max-width:760px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:.875rem}footer.lesson a{color:var(--accent)}@media (min-width:1180px){footer.lesson{grid-column:2;max-width:1120px;margin:0;padding:0 48px 32px}html.toc-collapsed footer.lesson{grid-column:1;max-width:1240px;padding-inline:64px}}</style>
+.crumbs{font:500 .875rem var(--font-body);color:var(--muted)}.crumbs a{color:var(--link)}footer.lesson{max-width:760px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:.875rem}footer.lesson a{color:var(--link)}@media (min-width:1180px){footer.lesson{grid-column:2;max-width:1120px;margin:0;padding:0 48px 32px}html.toc-collapsed footer.lesson{grid-column:1;max-width:1240px;padding-inline:64px}}</style>
 <script>(function(){var r=document.documentElement;try{var t=localStorage.getItem("ael-theme");if(t)r.dataset.theme=t;else if(r.dataset.defaultTheme)r.dataset.theme=r.dataset.defaultTheme;if(localStorage.getItem("ael-toc")==="0")r.classList.add("toc-collapsed");}catch(e){}})();</script>
 </head>
 <body>
