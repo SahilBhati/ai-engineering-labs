@@ -228,3 +228,28 @@ header.site{view-transition-name:site-header}
 .cmd-row{display:flex; gap:12px; align-items:center; justify-content:space-between}
 .cmd-row code{font:400 .9375rem var(--font-mono); color:var(--ink)}
 .cmd .copy{cursor:pointer}
+
+/* Glossary: filter box, group jump links, one entry per row */
+.gl-tools{display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px 20px; margin-bottom:16px}
+.gl-filter{display:flex; flex-direction:column; gap:6px; flex:1; max-width:460px}
+.gl-filter span{font:600 .75rem var(--font-body); letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.gl-filter input{width:100%; font:1rem var(--font-body); padding:10px 12px; border-radius:8px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink)}
+.gl-count{font:600 .875rem var(--font-body); color:var(--muted); padding-bottom:10px}
+.gl-jump{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px}
+.gl-jump a{font-size:.875rem; padding:6px 10px; border:1px solid var(--line); border-radius:6px; text-decoration:none; color:var(--link); background:var(--surface)}
+.gl-jump a:hover{border-color:var(--link)}
+.gl-empty{font-size:1.0625rem; color:var(--muted); padding:24px 0}
+.gl-group{padding-top:40px; scroll-margin-top:72px}
+.gl-group h2{font-size:1.5rem; margin-bottom:8px}
+.gl-group > .muted{margin-bottom:4px}
+.gl-list{border-top:1px solid var(--line); margin-top:12px}
+.gl-entry{display:flex; flex-direction:column; gap:6px; padding:20px 8px; border-bottom:1px solid var(--line); max-width:78ch; scroll-margin-top:72px}
+.gl-entry h3{font-size:1.125rem; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px}
+.gl-anchor{color:var(--ink); text-decoration:none}
+.gl-anchor:hover{color:var(--link); text-decoration:underline}
+.gl-full{font-weight:400; font-size:.9375rem; color:var(--muted); letter-spacing:0}
+.gl-like{color:var(--ink)}
+.gl-like span{font:600 .75rem var(--font-body); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-right:8px}
+.gl-link{font-size:.875rem; font-weight:500; align-self:flex-start}
+.gl-entry:target{background:var(--surface); box-shadow:inset 2px 0 0 var(--link)}
+.gl-group[hidden], .gl-entry[hidden], .gl-jump[hidden]{display:none}
