@@ -28,9 +28,9 @@ try{new PerformanceObserver(l=>{for(const e of l.getEntries()){if(!e.hadRecentIn
 
 // Runs inside the page; returns the results object.
 const PROBE = `(async()=>{
-const R={}, sleep=ms=>new Promise(r=>setTimeout(r,ms)), root=document.documentElement;
+const R={}, st=n=>{__qe.stage=n;__qe.stageAt=performance.now()}, sleep=ms=>new Promise(r=>setTimeout(r,ms)), root=document.documentElement;
 const fail=(k,m)=>{(R[k]=R[k]||{ok:true,notes:[]}); R[k].ok=false; R[k].notes.push(m)}, pass=k=>{R[k]=R[k]||{ok:true,notes:[]}};
-await sleep(1500);
+st('load-wait'); await sleep(1500);
 const clsLoad = __qe.cls;  // CLS is a load-time metric; scripted clicks below would otherwise count as shifts
 R.reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 pass('h-overflow'); if(root.scrollWidth > innerWidth + 1) fail('h-overflow','page is '+root.scrollWidth+'px wide in a '+innerWidth+'px viewport');
@@ -50,7 +50,7 @@ pass('width-use');
 { const col = document.querySelector('main .wrap') || document.querySelector('main');
   if(col && innerWidth >= 1280){ const r = col.getBoundingClientRect(), right = innerWidth - r.right;
     if(r.left > 300 && right > 300) fail('width-use', 'content is a '+Math.round(r.width)+'px column with '+Math.round(r.left)+'px left and '+Math.round(right)+'px right unused at '+innerWidth+'px'); } }
-pass('pinned');
+pass('pinned'); st('pinned');
 const pinned = [...document.querySelectorAll('body *')].filter(el=>{ const p=getComputedStyle(el).position, r=el.getBoundingClientRect(); return (p==='sticky'||p==='fixed') && r.width>0 && r.height>0; });
 const H = root.scrollHeight - innerHeight;
 if(H > 40) for(const el of pinned){
@@ -72,7 +72,7 @@ pass('toggles');
 async function toggle(id, read){
   const b=document.getElementById(id); if(!b || b.offsetParent===null) return;
   const a0=read(), x0=b.getAttribute('aria-expanded')??b.getAttribute('aria-pressed');
-  b.click(); await sleep(500);
+  st('toggle '+id); b.click(); await sleep(500);
   const a1=read(), x1=b.getAttribute('aria-expanded')??b.getAttribute('aria-pressed');
   if(a0===a1) fail('toggles','#'+id+' did not change state');
   if(x0!==null && x0===x1) fail('toggles','#'+id+' aria state did not update');
@@ -95,7 +95,7 @@ if(next){
   const first=document.querySelector('[data-go="0"]'); if(first){ first.click(); await sleep(400); }
   let steps=0, guard=0;
   while(guard++ < 80){
-    steps++;
+    steps++; st('lesson-walk step '+steps);
     const card=document.getElementById('card');
     if(!card || !card.textContent.trim()) fail('lesson-walk','step '+steps+' rendered empty');
     const nb=next.getBoundingClientRect(); if(nb.bottom > innerHeight+1) fail('lesson-walk','step '+steps+': Next below the fold ('+Math.round(nb.bottom)+' > '+innerHeight+')');
@@ -107,6 +107,7 @@ if(next){
   }
   R['lesson-walk'].notes.push(steps+' steps walked');
 }
+st('finish');
 if(R.reduced){
   pass('reduced-motion'); await sleep(100);
   const run=document.getAnimations().filter(a=>a.playState==='running');
@@ -136,23 +137,35 @@ function cdp(ws){
            once:(method)=>new Promise(res=>{ const l=m=>{ if(m.method===method){ listeners.splice(listeners.indexOf(l),1); res(m.params); } }; listeners.push(l); }) };
 }
 
+// One page run, bounded: a page that doesn't answer within LIMIT_MS is a failure, not a stall.
+// On timeout, ask the same tab where the probe was (and whether its JS thread still answers), then close the tab.
+const LIMIT_MS = 90000;
+const DIAG = `JSON.stringify({stage:window.__qe&&__qe.stage, sinceStage:window.__qe&&Math.round(performance.now()-__qe.stageAt), visibility:document.visibilityState, focus:document.hasFocus(), readyState:document.readyState, fonts:document.fonts.status})`;
 async function runPage(port, file, reduced){
-  const target = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, {method:"PUT"})).json();
-  const ws = new WebSocket(target.webSocketDebuggerUrl);
-  await new Promise((res, rej)=>{ ws.addEventListener("open", res, {once:true}); ws.addEventListener("error", rej, {once:true}); });
-  const c = cdp(ws);
-  try{
-    await c.send("Page.enable"); await c.send("Runtime.enable");
-    await c.send("Emulation.setDeviceMetricsOverride", {width:1600, height:1000, deviceScaleFactor:1, mobile:false});
-    await c.send("Emulation.setEmulatedMedia", {features:[{name:"prefers-reduced-motion", value: reduced ? "reduce" : "no-preference"}]});
-    await c.send("Page.addScriptToEvaluateOnNewDocument", {source: HEAD + ";try{localStorage.clear()}catch(e){}"});
+  const t0 = Date.now(); let timer, target, ws, c, step = "open tab";
+  const run = async ()=>{
+    target = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, {method:"PUT"})).json();
+    ws = new WebSocket(target.webSocketDebuggerUrl);
+    await new Promise((res, rej)=>{ ws.addEventListener("open", res, {once:true}); ws.addEventListener("error", rej, {once:true}); });
+    c = cdp(ws); const send = (m, p)=>{ step = m; return c.send(m, p); };
+    await send("Page.enable"); await send("Runtime.enable");
+    await send("Emulation.setDeviceMetricsOverride", {width:1600, height:1000, deviceScaleFactor:1, mobile:false});
+    await send("Emulation.setEmulatedMedia", {features:[{name:"prefers-reduced-motion", value: reduced ? "reduce" : "no-preference"}]});
+    await send("Page.addScriptToEvaluateOnNewDocument", {source: HEAD + ";try{localStorage.clear()}catch(e){}"});
     const loaded = c.once("Page.loadEventFired");
-    await c.send("Page.navigate", {url: "file://" + path.resolve(file)});
-    await Promise.race([loaded, new Promise(r=>setTimeout(r,15000))]);
-    const r = await c.send("Runtime.evaluate", {expression: PROBE, awaitPromise:true, returnByValue:true, timeout:120000});
+    await send("Page.navigate", {url: "file://" + path.resolve(file)});
+    step = "wait for load"; await Promise.race([loaded, new Promise(r=>setTimeout(r,15000))]);
+    step = "probe"; const r = await c.send("Runtime.evaluate", {expression: PROBE, awaitPromise:true, returnByValue:true});
     if(r.exceptionDetails) return {probe:{ok:false, notes:["probe threw: "+(r.exceptionDetails.exception?.description||r.exceptionDetails.text)]}};
     return JSON.parse(r.result.value);
-  } finally { ws.close(); await fetch(`http://127.0.0.1:${port}/json/close/${target.id}`).catch(()=>{}); }
+  };
+  const hung = new Promise(res=>{ timer = setTimeout(()=>res(null), LIMIT_MS); });
+  try{
+    const out = await Promise.race([run(), hung]);
+    if(out){ out.ms = Date.now() - t0; return out; }
+    const d = step !== "probe" ? "stuck at: "+step : await Promise.race([c.send("Runtime.evaluate", {expression: DIAG, returnByValue:true}).then(r=>r.result?.value ?? "eval failed"), new Promise(r=>setTimeout(()=>r("no answer in 5 s: JS thread blocked"),5000))]);
+    return {probe:{ok:false, notes:[`no result within ${LIMIT_MS/1000} s (page hung); state: ${d}`]}, ms: Date.now() - t0};
+  } finally { clearTimeout(timer); ws?.close(); if(target) await fetch(`http://127.0.0.1:${port}/json/close/${target.id}`).catch(()=>{}); }
 }
 
 function checkLinks(file){
@@ -175,15 +188,20 @@ if(!site){ console.error("usage: node qe.mjs SITE_DIR [-p page.html]... [--json]
 const pages = []; for(let i=1;i<args.length;i++) if(args[i]==="-p") pages.push(path.join(site, args[++i]));
 const files = pages.length ? pages : htmlFiles(site).sort();
 const json = args.includes("--json");
+// A run must not be suspended mid-page: on macOS an idle system sleep freezes Chrome between ~45 s maintenance
+// wakes, and the per-page limit then fires across the gap (the "random page hung" failures of 2026-12-03).
+// caffeinate -i blocks idle sleep until this process exits.
+if(process.platform === "darwin") spawn("caffeinate", ["-i", "-w", String(process.pid)], {stdio:"ignore"}).on("error", ()=>{}).unref();
 const {proc, profile, port} = await launch();
 const report = {}; let failed = 0;
 try{
   for(const f of files){
     const rel = path.relative(site, f);
-    // Hard limit per page run: a hung page is a failure, not a stall.
-    const limit = (p, label) => Promise.race([p, new Promise(res=>setTimeout(()=>res({probe:{ok:false, notes:[label+": no result within 90 s (page hung)"]}}), 90000))]);
     if(!json) process.stderr.write(`  testing ${rel} …\n`);
-    const normal = await limit(runPage(port, f, false), "normal"), reduced = await limit(runPage(port, f, true), "reduced motion");
+    const normal = await runPage(port, f, false), reduced = await runPage(port, f, true);
+    if(reduced.probe) reduced.probe.notes = reduced.probe.notes.map(n=>"reduced motion: "+n);
+    if(reduced.probe) normal.probe = normal.probe ? {ok:false, notes:[...normal.probe.notes, ...reduced.probe.notes]} : reduced.probe;
+    if(!json) process.stderr.write(`    ${(normal.ms/1000).toFixed(1)} s normal, ${(reduced.ms/1000).toFixed(1)} s reduced motion\n`);
     const checks = Object.fromEntries(Object.entries(normal).filter(([,v])=>v && typeof v==="object"));
     if(reduced["reduced-motion"]) checks["reduced-motion"] = reduced["reduced-motion"];
     for(const k of ["js-errors","lesson-walk","pinned","toggles"]) if(reduced[k] && !reduced[k].ok) checks[k+" (reduced motion)"] = reduced[k];

@@ -44,6 +44,16 @@ errors and layout shifts before any page script runs, then evaluates a probe
 in the page and reads the results back. It runs in real time, so view
 transitions and animations behave as they do for a person.
 
+Each page run has a 90 s limit. A page that misses it fails with
+`no result within 90 s (page hung)` plus where it stopped: the DevTools step,
+or the probe stage, page visibility and whether its JS thread still answers.
+The hung tab is closed before the next page starts.
+
+On macOS the run holds `caffeinate -i` until it exits. Without it, an idle
+system sleep freezes Chrome mid-page; the machine then runs only in short
+maintenance wakes, and pages fail as "hung" at random. Closing the lid still
+sleeps the machine.
+
 ## Adding a check
 
 Found a bug by hand? Write the check that would have caught it, in the probe
