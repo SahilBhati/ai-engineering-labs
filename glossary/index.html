@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary · AI Engineering Labs</title>
+<meta name="description" content="Plain definitions of the LLM and AI infrastructure terms used in the lessons, each linked to the step that teaches it.">
+<link rel="stylesheet" href="../assets/site.css">
+<script>(function(){var r=document.documentElement;try{r.dataset.theme=localStorage.getItem("ael-theme")||"light";if(localStorage.getItem("ael-nav")==="0")r.classList.add("nav-collapsed");}catch(e){r.dataset.theme="light";}})();</script>
+<link rel="alternate" type="text/markdown" href="index.md">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <button class="icon-btn" id="navBtn" aria-controls="sidenav" aria-expanded="true" aria-label="Collapse sidebar"><span aria-hidden="true">☰</span></button>
+  <a class="brand" href="../">AI Engineering <span>Labs</span></a>
+  <nav class="site" aria-label="Main"><a href="../lessons/">Lessons</a><a href="../glossary/" aria-current="page">Glossary</a><a href="../writeups/">Write-ups</a><a href="../tools/">Tools</a><a href="../about.html">About</a></nav>
+  <div class="header-cta"><a class="gh" href="https://github.com/SahilBhati/ai-engineering-labs" target="_blank" rel="noopener">GitHub ↗</a><button class="btn small" id="themeBtn" aria-pressed="false">Dark mode</button><a class="btn primary small" href="../lessons/llm-foundations-1/">Start lesson 1</a></div>
+</div></header>
+<div class="layout">
+<aside class="sidenav" id="sidenav" aria-label="Site sections"><div class="grp"><p class="lbl">Start here</p><a href="../index.html">Home</a><a href="../about.html">About</a></div><div class="grp"><p class="lbl">Course · LLM Foundations</p><a href="../lessons/">All lessons</a><a href="../glossary/" aria-current="page">Glossary</a><a href="../lessons/llm-foundations-1/"><span class="num">01</span>Tokens, embeddings, attention</a><a href="../lessons/llm-foundations-2/"><span class="num">02</span>The block, sampling, the KV cache</a><a href="../lessons/llm-foundations-3/"><span class="num">03</span>Training and inference economics</a><a href="../lessons/llm-foundations-4/"><span class="num">04</span>Give the model knowledge</a><a href="../lessons/llm-foundations-5/"><span class="num">05</span>Give the model hands</a></div><div class="grp"><p class="lbl">Built along the way</p><a href="../tools/">All tools</a><a href="../tools/agf/"><span class="num">01</span>AGF</a><a href="https://github.com/SahilBhati/ai-engineering-labs/tree/main/tools/usage-tracker" target="_blank" rel="noopener"><span class="num">02</span>usage-tracker<em class="ext">↗</em></a><span class="off"><span class="num">03</span>Mini LLM serving gateway<em>building</em></span></div><div class="grp"><p class="lbl">Write-ups</p><a href="../writeups/">All write-ups</a></div></aside>
+<main>
+<section class="band"><div class="wrap">
+  <div class="section-head"><div class="copy"><span class="eyebrow">Reference</span><h1>Glossary</h1><p class="lede">Each term in two sentences or less, with an everyday comparison and a link to the lesson step that teaches it properly.</p></div></div>
+  <div class="gl-tools">
+    <label class="gl-filter"><span>Filter terms</span><input id="glFilter" type="search" placeholder="e.g. cache, GPU, softmax" autocomplete="off" aria-describedby="glCount"></label>
+    <p class="gl-count" id="glCount" aria-live="polite">52 terms</p>
+  </div>
+  <nav class="gl-jump" aria-label="Glossary groups"><a href="#lesson-1">Lesson 1</a><a href="#lesson-2">Lesson 2</a><a href="#lesson-3">Lesson 3</a><a href="#lesson-4">Lesson 4</a><a href="#lesson-5">Lesson 5</a><a href="#hardware">Hardware and serving</a></nav>
+  <p class="gl-empty" id="glEmpty" hidden>No term matches. Try a shorter word.</p>
+<section class="gl-group" id="lesson-1" aria-labelledby="lesson-1-h">
+  <h2 id="lesson-1-h">Lesson 1 · Tokens, embeddings, attention</h2>
+  <div class="gl-list">
+<article class="gl-entry" id="token">
+  <h3><a class="gl-anchor" href="#token">Token</a></h3>
+  <p>A piece of text (a word, part of a word, or a single byte) that the model reads and writes as a number, its token ID. Prices, speed and context limits are all counted in tokens.</p>
+  <p class="gl-like"><span>Like</span>Lego bricks: every sentence is built from one fixed set of brick shapes.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-1/#ch-1-1">Taught in Lesson 1 · 1.1 · Models read numbers, not text →</a>
+</article>
+<article class="gl-entry" id="tokenizer">
+  <h3><a class="gl-anchor" href="#tokenizer">Tokenizer and vocabulary</a></h3>
+  <p>The tokenizer cuts text into pieces from a fixed list, the vocabulary, and swaps each piece for its ID. Text the vocabulary covers poorly, like many non-English languages, needs more tokens.</p>
+  <p class="gl-like"><span>Like</span>A phrasebook: common phrases have one entry, rare words get spelled out letter by letter.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-1/#ch-1-1">Taught in Lesson 1 · 1.1 · Choose the size of the pieces →</a>
+</article>
+<article class="gl-entry" id="embedding">
+  <h3><a class="gl-anchor" href="#embedding">Embedding</a></h3>
+  <p>The vector (a list of numbers) stored in the embedding table for each token ID. Training moves tokens used in similar sentences close together, so close means similar.</p>
+  <p class="gl-like"><span>Like</span>Map coordinates: places that are alike sit near each other on the map.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-1/#ch-1-2">Taught in Lesson 1 · 1.2 · Each ID picks a row →</a>
+</article>
+<article class="gl-entry" id="position">
+  <h3><a class="gl-anchor" href="#position">Position embedding</a></h3>
+  <p>A learned vector for each position, added to the token's embedding so that order changes the input. Without it, “river bank” and “bank river” look the same to the model.</p>
+  <p class="gl-like"><span>Like</span>Seat numbers on concert tickets: same person, different seat, different view.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-1/#ch-1-2">Taught in Lesson 1 · 1.2 · Position: order changes meaning →</a>
+</article>
+<article class="gl-entry" id="parameter">
+  <h3><a class="gl-anchor" href="#parameter">Parameter (weight)</a></h3>
+  <p>A number the model learned in training and stores in its tables; a “7B” model has about 7 billion. Serving only reads the weights; per-request results (activations) are thrown away.</p>
+  <p class="gl-like"><span>Like</span>A printed recipe book: every cook reads it, nobody writes in it while cooking.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-1/#ch-1-2">Taught in Lesson 1 · 1.2 · Training writes. Using only reads. →</a>
+</article>
+<article class="gl-entry" id="dot-product">
+  <h3><a class="gl-anchor" href="#dot-product">Dot product</a></h3>
+  <p>Multiply two lists position by position, then add. Same direction scores high, a right angle scores 0, opposite directions score negative.</p>
+  <p class="gl-like"><span>Like</span>Two friends' movie ratings: the more they love and hate the same films, the higher the match.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-1/#ch-1-3">Taught in Lesson 1 · 1.3 · Dot product: how well two lists match →</a>
+</article>
+<article class="gl-entry" id="softmax">
+  <h3><a class="gl-anchor" href="#softmax">Softmax</a></h3>
+  <p>Turns any list of scores into positive shares that add up to 100%. A bigger score takes a much bigger share, because each score is exponentiated first.</p>
+  <p class="gl-like"><span>Like</span>Splitting a prize pool where each extra point of score multiplies your cut, not adds to it.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-1/#ch-1-3">Taught in Lesson 1 · 1.3 · Softmax: turn scores into percentages →</a>
+</article>
+<article class="gl-entry" id="gradient">
+  <h3><a class="gl-anchor" href="#gradient">Gradient</a></h3>
+  <p>For every number in the model, which way and how much to nudge it to reduce the error. Training applies these nudges over and over.</p>
+  <p class="gl-like"><span>Like</span>Feeling the slope under your feet to walk downhill in fog.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-1/#ch-1-3">Taught in Lesson 1 · 1.3 · Gradient: how training nudges each number →</a>
+</article>
+<article class="gl-entry" id="attention">
+  <h3><a class="gl-anchor" href="#attention">Attention</a></h3>
+  <p>Each token scores the tokens it can see (a dot product), turns the scores into shares (softmax), and blends their values by those shares. Every token scores every visible token, so doubling the context roughly quadruples this work.</p>
+  <p class="gl-like"><span>Like</span>In a meeting you weigh each colleague's input by how relevant it is to your question.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-1/#ch-1-4">Taught in Lesson 1 · 1.4 · The three basics, running together →</a>
+</article>
+<article class="gl-entry" id="qkv">
+  <h3><a class="gl-anchor" href="#qkv">Query, key, value</a> <span class="gl-full">Q, K, V</span></h3>
+  <p>Three vectors computed from each token. The query is what it looks for, the key is what it offers to be matched on, and the value is what it hands over when chosen.</p>
+  <p class="gl-like"><span>Like</span>A search: what you type (query), the page titles (keys), the page content (values).</p>
+  <a class="gl-link" href="../lessons/llm-foundations-1/#ch-1-4">Taught in Lesson 1 · 1.4 · The three basics, running together →</a>
+</article>
+<article class="gl-entry" id="head">
+  <h3><a class="gl-anchor" href="#head">Attention head</a></h3>
+  <p>One copy of attention with its own weights and its own softmax. Several heads let a token focus on several things at once, for example meaning and grammar.</p>
+  <p class="gl-like"><span>Like</span>Several reviewers on one document, each checking for one thing.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-1/#ch-1-4">Taught in Lesson 1 · 1.4 · Several heads: one blend per need →</a>
+</article>
+  </div>
+</section>
+<section class="gl-group" id="lesson-2" aria-labelledby="lesson-2-h">
+  <h2 id="lesson-2-h">Lesson 2 · The block, sampling, the KV cache</h2>
+  <div class="gl-list">
+<article class="gl-entry" id="block">
+  <h3><a class="gl-anchor" href="#block">Transformer block</a></h3>
+  <p>One layer of the model: attention lets the tokens share information, then the MLP works on each token alone. A model stacks dozens of these, each with its own weights.</p>
+  <p class="gl-like"><span>Like</span>A team meeting followed by desk work, repeated every day.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-2/#ch-2-1">Taught in Lesson 2 · 2.1 · Two kinds of work: talk, then think →</a>
+</article>
+<article class="gl-entry" id="mlp">
+  <h3><a class="gl-anchor" href="#mlp">MLP</a> <span class="gl-full">multilayer perceptron</span></h3>
+  <p>The per-token half of a block: thousands of neurons each ask one yes/no question about the token's vector, and every “yes” adds a note back to it.</p>
+  <p class="gl-like"><span>Like</span>A specialist running a checklist on each case, one case at a time.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-2/#ch-2-1">Taught in Lesson 2 · 2.1 · The MLP: thousands of questions, then add the answers →</a>
+</article>
+<article class="gl-entry" id="residual-stream">
+  <h3><a class="gl-anchor" href="#residual-stream">Residual stream</a></h3>
+  <p>The single vector each token carries through every layer. Each attention and MLP step reads it and adds to it instead of replacing it.</p>
+  <p class="gl-like"><span>Like</span>A notepad passed down a line; everyone adds a note, nobody erases.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-2/#ch-2-1">Taught in Lesson 2 · 2.1 · The residual stream: a notepad every layer adds to →</a>
+</article>
+<article class="gl-entry" id="logits">
+  <h3><a class="gl-anchor" href="#logits">Logits</a></h3>
+  <p>The raw scores the final vector gives every token in the vocabulary, by dot product. Softmax turns them into next-token probabilities.</p>
+  <p class="gl-like"><span>Like</span>Judges' raw scores before they become a ranking.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-2/#ch-2-2">Taught in Lesson 2 · 2.2 · The last vector scores every token in the vocabulary →</a>
+</article>
+<article class="gl-entry" id="temperature">
+  <h3><a class="gl-anchor" href="#temperature">Temperature</a></h3>
+  <p>The logits are divided by the temperature before softmax. Low temperature sharpens the choice toward the top token; high temperature flattens it.</p>
+  <p class="gl-like"><span>Like</span>A dial on adventurousness: low orders the usual, high tries anything on the menu.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-2/#ch-2-2">Taught in Lesson 2 · 2.2 · Temperature: how sharp the choice is →</a>
+</article>
+<article class="gl-entry" id="top-p">
+  <h3><a class="gl-anchor" href="#top-p">Top-p</a> <span class="gl-full">nucleus sampling</span></h3>
+  <p>Keep only the most likely tokens whose probabilities together reach p, then draw the next token at random among them. Unlikely tokens can't be picked.</p>
+  <p class="gl-like"><span>Like</span>Choosing a restaurant at random, but only from the few places you go to 90% of the time.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-2/#ch-2-2">Taught in Lesson 2 · 2.2 · Sampling: roll the dice, but cut the tail →</a>
+</article>
+<article class="gl-entry" id="generation-loop">
+  <h3><a class="gl-anchor" href="#generation-loop">Generation loop</a> <span class="gl-full">autoregressive decoding</span></h3>
+  <p>The model predicts exactly one next token per pass, appends it, and runs again. Without a cache, every pass recomputes all earlier tokens.</p>
+  <p class="gl-like"><span>Like</span>Phone keyboard suggestions: tap the suggested word, get a new suggestion, repeat.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-2/#ch-2-3">Taught in Lesson 2 · 2.3 · Generation is a loop: one token per pass →</a>
+</article>
+<article class="gl-entry" id="kv-cache">
+  <h3><a class="gl-anchor" href="#kv-cache">KV cache</a> <span class="gl-full">key-value cache</span></h3>
+  <p>Earlier tokens' keys and values never change, so the server stores them, and each new token computes only its own. Its size grows with layers × KV heads × tokens × users; GQA (grouped-query attention) shrinks it by letting query heads share key/value heads.</p>
+  <p class="gl-like"><span>Like</span>Keeping notes on chapters you've read instead of re-reading the book for every new page.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-2/#ch-2-3">Taught in Lesson 2 · 2.3 · The KV cache: compute keys and values once, keep them →</a>
+</article>
+<article class="gl-entry" id="prefill-decode">
+  <h3><a class="gl-anchor" href="#prefill-decode">Prefill and decode</a></h3>
+  <p>Prefill processes the whole prompt in one parallel pass and sets the time to first token. Decode then produces tokens one at a time, each step reading all the weights.</p>
+  <p class="gl-like"><span>Like</span>Reading the whole question at once, then writing the answer word by word.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-2/#ch-2-3">Taught in Lesson 2 · 2.3 · Prefill and decode are two different jobs →</a>
+</article>
+<article class="gl-entry" id="context-window">
+  <h3><a class="gl-anchor" href="#context-window">Context window</a></h3>
+  <p>The most tokens a model can handle at once: prompt plus output so far. It is limited by KV cache memory, prefill work that grows with the square of the length, and the lengths seen in training.</p>
+  <p class="gl-like"><span>Like</span>A desk: only so many pages fit open on it at once.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-2/#ch-2-3">Taught in Lesson 2 · 2.3 · Why context windows have a limit →</a>
+</article>
+  </div>
+</section>
+<section class="gl-group" id="lesson-3" aria-labelledby="lesson-3-h">
+  <h2 id="lesson-3-h">Lesson 3 · Training and inference economics</h2>
+  <div class="gl-list">
+<article class="gl-entry" id="loss">
+  <h3><a class="gl-anchor" href="#loss">Loss</a></h3>
+  <p>Minus the log of the probability the model gave the correct next token. Near 0 when confident and right, large when surprised; training lowers it.</p>
+  <p class="gl-like"><span>Like</span>A golf score: lower is better, and a bad miss costs a lot.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-3/#ch-3-1">Taught in Lesson 3 · 3.1 · Loss: how surprised the model was by the right answer →</a>
+</article>
+<article class="gl-entry" id="causal-mask">
+  <h3><a class="gl-anchor" href="#causal-mask">Causal mask</a></h3>
+  <p>Blocks every token from looking at later positions, so the model can't copy the answer during training. It is why each token only looks backward.</p>
+  <p class="gl-like"><span>Like</span>Covering the answer key while you take the test.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-3/#ch-3-1">Taught in Lesson 3 · 3.1 · The causal mask: no peeking at the answer →</a>
+</article>
+<article class="gl-entry" id="flops">
+  <h3><a class="gl-anchor" href="#flops">FLOPs</a> <span class="gl-full">floating-point operations</span></h3>
+  <p>A count of arithmetic operations. Training costs about 6 × parameters × training tokens; generating costs about 2 × parameters per token. FLOP/s is how many a chip does per second.</p>
+  <p class="gl-like"><span>Like</span>Counting every addition and multiplication on a worksheet.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-3/#ch-3-1">Taught in Lesson 3 · 3.1 · Scale: about 6 operations per parameter per token →</a>
+</article>
+<article class="gl-entry" id="base-model">
+  <h3><a class="gl-anchor" href="#base-model">Pre-training and base model</a></h3>
+  <p>Pre-training is next-token training on a huge amount of text. The result, a base model, continues text the way the internet would rather than answering.</p>
+  <p class="gl-like"><span>Like</span>Someone who has read the whole library but has never been asked a question.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-3/#ch-3-2">Taught in Lesson 3 · 3.2 · A base model only continues text →</a>
+</article>
+<article class="gl-entry" id="sft">
+  <h3><a class="gl-anchor" href="#sft">SFT</a> <span class="gl-full">supervised fine-tuning</span></h3>
+  <p>The same next-token loss, trained on example conversations written by people, scoring only the answer tokens. The model learns to answer, not to write questions.</p>
+  <p class="gl-like"><span>Like</span>Training a new hire with a binder of model answers.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-3/#ch-3-2">Taught in Lesson 3 · 3.2 · Supervised fine-tuning: same loss, curated answers →</a>
+</article>
+<article class="gl-entry" id="preference-tuning">
+  <h3><a class="gl-anchor" href="#preference-tuning">Preference tuning</a></h3>
+  <p>Train on pairs of answers: raise the probability of the one people preferred, lower the rejected one. Picking the better of two is easier for people than writing a perfect answer.</p>
+  <p class="gl-like"><span>Like</span>A taste test: you can't write the recipe, but you know which cup is better.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-3/#ch-3-2">Taught in Lesson 3 · 3.2 · Preference tuning: learn from a better and a worse answer →</a>
+</article>
+<article class="gl-entry" id="inference">
+  <h3><a class="gl-anchor" href="#inference">Inference</a></h3>
+  <p>Running a trained model to answer requests, also called serving. The weights are only read; the costs are GPU time and memory per token.</p>
+  <p class="gl-like"><span>Like</span>Cooking from a finished recipe, as opposed to developing it.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-3/#ch-3-3">Taught in Lesson 3 · 3.3 · Two latencies you can feel: TTFT and TPOT →</a>
+</article>
+<article class="gl-entry" id="ttft-tpot">
+  <h3><a class="gl-anchor" href="#ttft-tpot">TTFT and TPOT</a> <span class="gl-full">time to first token, time per output token</span></h3>
+  <p>The two waits a user feels: TTFT before the first token appears (prefill), then TPOT between each later token (decode). End-to-end time = TTFT + (output tokens − 1) × TPOT.</p>
+  <p class="gl-like"><span>Like</span>A restaurant: how long until the first dish arrives, then how fast the next ones follow.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-3/#ch-3-3">Taught in Lesson 3 · 3.3 · Two latencies you can feel: TTFT and TPOT →</a>
+</article>
+<article class="gl-entry" id="batching">
+  <h3><a class="gl-anchor" href="#batching">Batching and throughput</a> <span class="gl-full">tokens/s</span></h3>
+  <p>Batching lets many users share each read of the weights, so throughput (total tokens per second) climbs fast. Each user gets slightly slower, until KV cache memory runs out.</p>
+  <p class="gl-like"><span>Like</span>A bus instead of a taxi: far more riders per hour, each trip a little longer.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-3/#ch-3-3">Taught in Lesson 3 · 3.3 · Batching: more tokens per second, each user a bit slower →</a>
+</article>
+<article class="gl-entry" id="cost-per-token">
+  <h3><a class="gl-anchor" href="#cost-per-token">Cost per token</a></h3>
+  <p>GPU dollars per hour ÷ tokens produced per hour, so a busy GPU makes cheaper tokens. Output tokens cost more than input tokens because decode makes them one step at a time.</p>
+  <p class="gl-like"><span>Like</span>A hotel's cost per guest night falls as occupancy rises.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-3/#ch-3-3">Taught in Lesson 3 · 3.3 · Cost per million tokens: the GPU bill divided by tokens →</a>
+</article>
+<article class="gl-entry" id="prompt-caching">
+  <h3><a class="gl-anchor" href="#prompt-caching">Prompt caching</a></h3>
+  <p>When many requests start with the same tokens, the server keeps that prefix's KV cache, and only the new part needs prefill. Changing the shared prefix breaks the cache.</p>
+  <p class="gl-like"><span>Like</span>A café pre-brewing the order most people ask for.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-3/#ch-3-3">Taught in Lesson 3 · 3.3 · Prompt caching: reuse the stored KV prefix →</a>
+</article>
+<article class="gl-entry" id="quantization">
+  <h3><a class="gl-anchor" href="#quantization">Quantization</a></h3>
+  <p>Storing each weight in fewer bits, for example 8 instead of 16. Each decode step reads fewer bytes, and the freed memory holds more users' caches, at some risk to quality.</p>
+  <p class="gl-like"><span>Like</span>A compressed photo: smaller file, nearly the same picture.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-3/#ch-3-3">Taught in Lesson 3 · 3.3 · Quantization: fewer bytes per weight →</a>
+</article>
+  </div>
+</section>
+<section class="gl-group" id="lesson-4" aria-labelledby="lesson-4-h">
+  <h2 id="lesson-4-h">Lesson 4 · Give the model knowledge</h2>
+  <div class="gl-list">
+<article class="gl-entry" id="cosine-similarity">
+  <h3><a class="gl-anchor" href="#cosine-similarity">Cosine similarity</a></h3>
+  <p>The dot product divided by both vectors' lengths: how alike two directions are, from −1 to 1, ignoring length. Retrieval uses it to rank passages.</p>
+  <p class="gl-like"><span>Like</span>Two people pointing: what matters is whether they point the same way, not how long their arms are.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-4/#ch-r">Taught in Lesson 4 · recap · Where Lessons 1–3 left off →</a>
+</article>
+<article class="gl-entry" id="rag">
+  <h3><a class="gl-anchor" href="#rag">RAG</a> <span class="gl-full">retrieval-augmented generation</span></h3>
+  <p>Find the passages most like the question, paste the top k into the prompt, and ask the model to answer only from them. It gives the model knowledge its frozen weights never had.</p>
+  <p class="gl-like"><span>Like</span>An open-book exam instead of answering from memory.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-4/#ch-4-1">Taught in Lesson 4 · 4.1 · RAG: retrieve, then generate →</a>
+</article>
+<article class="gl-entry" id="chunking">
+  <h3><a class="gl-anchor" href="#chunking">Chunking</a></h3>
+  <p>Cutting documents into passages before indexing them, because retrieval returns whole chunks. Too small and a fact loses its subject; too big and a chunk mixes topics and costs more tokens.</p>
+  <p class="gl-like"><span>Like</span>Index cards: one idea per card is easy to find and still makes sense alone.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-4/#ch-4-1">Taught in Lesson 4 · 4.1 · Chunking: cut the docs into passages →</a>
+</article>
+<article class="gl-entry" id="vector-search">
+  <h3><a class="gl-anchor" href="#vector-search">Vector search</a></h3>
+  <p>An embedding model turns each chunk into a vector once, ahead of time (the index). At ask time the question is embedded the same way and the nearest vectors win; a score floor drops matches too weak to count.</p>
+  <p class="gl-like"><span>Like</span>A library shelved by topic: walk to your topic and browse what's nearby.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-4/#ch-4-2">Taught in Lesson 4 · 4.2 · Embed every chunk once, the question at ask time →</a>
+</article>
+<article class="gl-entry" id="hybrid-search">
+  <h3><a class="gl-anchor" href="#hybrid-search">Keyword and hybrid search</a></h3>
+  <p>Keyword search matches exact words, like an error code, but misses synonyms; vector search matches meaning but blurs exact strings. Hybrid search merges both rankings.</p>
+  <p class="gl-like"><span>Like</span>Ctrl+F and asking a librarian, with both answers combined.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-4/#ch-4-2">Taught in Lesson 4 · 4.2 · Keyword search, vector search, and both together →</a>
+</article>
+<article class="gl-entry" id="ann">
+  <h3><a class="gl-anchor" href="#ann">Approximate nearest-neighbor search</a> <span class="gl-full">ANN</span></h3>
+  <p>Instead of comparing the question with every vector, the index groups vectors into regions and checks only the regions nearest the question. Much faster, at the risk of missing a match.</p>
+  <p class="gl-like"><span>Like</span>Searching only the neighborhoods closest to you instead of every street in the city.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-4/#ch-4-2">Taught in Lesson 4 · 4.2 · Approximate search: check a few regions, not every vector →</a>
+</article>
+<article class="gl-entry" id="recall-at-k">
+  <h3><a class="gl-anchor" href="#recall-at-k">Golden set and recall@k</a></h3>
+  <p>A golden set is real questions paired with the passage that answers each. Recall@k is the share of those questions whose right passage lands in the top k results.</p>
+  <p class="gl-like"><span>Like</span>An answer key for your search engine.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-4/#ch-4-3">Taught in Lesson 4 · 4.3 · A golden set: questions with known right passages →</a>
+</article>
+<article class="gl-entry" id="retrieval-vs-answer-miss">
+  <h3><a class="gl-anchor" href="#retrieval-vs-answer-miss">Retrieval miss vs answer miss</a></h3>
+  <p>A wrong answer has two causes: the right passage never reached the prompt (fix retrieval), or it arrived and the model didn't use it (fix the prompt or model). Check the trace to tell which.</p>
+  <p class="gl-like"><span>Like</span>The package was never delivered, or it was delivered and never opened.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-4/#ch-4-3">Taught in Lesson 4 · 4.3 · Retrieval miss or answer miss? Score them separately →</a>
+</article>
+<article class="gl-entry" id="llm-as-judge">
+  <h3><a class="gl-anchor" href="#llm-as-judge">LLM-as-judge</a></h3>
+  <p>A model grades free-text answers by reading the question, a reference answer and the response. Check the judge against human labels before trusting it.</p>
+  <p class="gl-like"><span>Like</span>A teaching assistant grading with the professor's rubric, spot-checked by the professor.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-4/#ch-4-3">Taught in Lesson 4 · 4.3 · LLM-as-judge: grade free-text answers at scale →</a>
+</article>
+  </div>
+</section>
+<section class="gl-group" id="lesson-5" aria-labelledby="lesson-5-h">
+  <h2 id="lesson-5-h">Lesson 5 · Give the model hands</h2>
+  <div class="gl-list">
+<article class="gl-entry" id="tool-call">
+  <h3><a class="gl-anchor" href="#tool-call">Tool call</a></h3>
+  <p>Text the model writes in an agreed format: a tool name plus arguments in JSON. The model never runs anything; the harness (the program around it) runs the tool and sends the result back as input.</p>
+  <p class="gl-like"><span>Like</span>An order slip: the waiter writes it, the kitchen cooks.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-5/#ch-5-1">Taught in Lesson 5 · 5.1 · A tool call is text in an agreed format →</a>
+</article>
+<article class="gl-entry" id="agent-loop">
+  <h3><a class="gl-anchor" href="#agent-loop">Agent loop</a></h3>
+  <p>Call the model; if it asks for a tool, run it, append the result, and call again. The loop ends when the model answers in plain text.</p>
+  <p class="gl-like"><span>Like</span>A manager who sends someone to check, reads the report, then decides the next step.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-5/#ch-5-1">Taught in Lesson 5 · 5.1 · The agent loop: call, run, append, repeat →</a>
+</article>
+<article class="gl-entry" id="context-cost">
+  <h3><a class="gl-anchor" href="#context-cost">Context cost</a></h3>
+  <p>Each turn re-sends the whole conversation, so every tool result is billed again on every later turn and holds KV cache memory. More turns and bigger results grow input fast.</p>
+  <p class="gl-like"><span>Like</span>Replying-all to an email thread that carries every earlier attachment.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-5/#ch-5-1">Taught in Lesson 5 · 5.1 · Every tool result is paid for as tokens →</a>
+</article>
+<article class="gl-entry" id="mcp">
+  <h3><a class="gl-anchor" href="#mcp">MCP</a> <span class="gl-full">Model Context Protocol</span></h3>
+  <p>A shared protocol: an MCP server offers tools, and the harness's MCP client lists them for the model and forwards its calls. N apps and M tools need N + M implementations, not N × M adapters.</p>
+  <p class="gl-like"><span>Like</span>USB: any device works with any computer.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-5/#ch-5-2">Taught in Lesson 5 · 5.2 · MCP: list the tools, then call one →</a>
+</article>
+  </div>
+</section>
+<section class="gl-group" id="hardware" aria-labelledby="hardware-h">
+  <h2 id="hardware-h">Hardware and serving</h2>
+  <p class="muted">Terms the lessons assume. The chips aren't taught in a lesson yet, so they link to a source.</p>
+  <div class="gl-list">
+<article class="gl-entry" id="cpu">
+  <h3><a class="gl-anchor" href="#cpu">CPU</a> <span class="gl-full">central processing unit</span></h3>
+  <p>A processor built to run a few tens of threads, each as fast as possible, with lots of branching logic. Around an LLM it runs the harness, the tokenizer and the gateway, not the model math.</p>
+  <p class="gl-like"><span>Like</span>A handful of professors: each one fast and versatile.</p>
+  <a class="gl-link" href="https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/introduction.html#the-benefits-of-using-gpus" target="_blank" rel="noopener">Source: NVIDIA, CUDA Programming Guide · The Benefits of Using GPUs ↗</a>
+</article>
+<article class="gl-entry" id="gpu">
+  <h3><a class="gl-anchor" href="#gpu">GPU</a> <span class="gl-full">graphics processing unit</span></h3>
+  <p>A processor built to run thousands of threads in parallel, each slower, for far more total throughput. It runs the model's matrix math.</p>
+  <p class="gl-like"><span>Like</span>10,000 students who only add and multiply, all at once.</p>
+  <a class="gl-link" href="https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/introduction.html#the-benefits-of-using-gpus" target="_blank" rel="noopener">Source: NVIDIA, CUDA Programming Guide · The Benefits of Using GPUs ↗</a>
+</article>
+<article class="gl-entry" id="tpu">
+  <h3><a class="gl-anchor" href="#tpu">TPU</a> <span class="gl-full">tensor processing unit</span></h3>
+  <p>Google's chip built only for matrix math; the first one centered on a grid of 65,536 multiply-accumulate units (a systolic array). Available to rent on Google Cloud.</p>
+  <p class="gl-like"><span>Like</span>An assembly line: numbers flow through the grid, each station multiplies and passes them on.</p>
+  <a class="gl-link" href="https://arxiv.org/abs/1704.04760" target="_blank" rel="noopener">Source: Jouppi et al., In-Datacenter Performance Analysis of a Tensor Processing Unit, ISCA 2017 ↗</a>
+</article>
+<article class="gl-entry" id="hbm">
+  <h3><a class="gl-anchor" href="#hbm">HBM</a> <span class="gl-full">high-bandwidth memory</span></h3>
+  <p>Memory chips stacked on top of each other right beside the GPU, giving far higher bandwidth than ordinary RAM. An NVIDIA H100 SXM has 80 GB of it at 3.35 TB/s.</p>
+  <p class="gl-like"><span>Like</span>A pantry next to the stove instead of a store across town.</p>
+  <a class="gl-link" href="https://www.nvidia.com/en-us/data-center/h100/" target="_blank" rel="noopener">Source: NVIDIA, H100 specifications ↗</a>
+</article>
+<article class="gl-entry" id="memory-bandwidth">
+  <h3><a class="gl-anchor" href="#memory-bandwidth">Memory bandwidth</a></h3>
+  <p>Bytes per second a chip can read from its memory. Decoding a 7B model at 2 bytes per weight reads ~14 GB per token: ~140–280 ms on desktop RAM (50–100 GB/s), ~4 ms on H100 HBM (3.35 TB/s).</p>
+  <p class="gl-like"><span>Like</span>The width of the pipe, which sets how fast the tank empties.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-2/#ch-2-3">Taught in Lesson 2 · 2.3 · Prefill and decode are two different jobs →</a>
+</article>
+<article class="gl-entry" id="memory-bound">
+  <h3><a class="gl-anchor" href="#memory-bound">Memory-bound vs compute-bound</a></h3>
+  <p>Memory-bound: the chip waits for bytes to arrive, as in decode, which does little math per weight read. Compute-bound: the math units are the limit, as in prefill, which pushes many tokens through each read.</p>
+  <p class="gl-like"><span>Like</span>A cook waiting on deliveries vs a cook with a full pantry and only two hands.</p>
+  <a class="gl-link" href="../lessons/llm-foundations-3/#ch-3-3">Taught in Lesson 3 · 3.3 · Why output tokens cost more than input tokens →</a>
+</article>
+  </div>
+</section>
+</div></section>
+<footer class="site"><div class="wrap">
+  <span>AI Engineering Labs · learning in public</span>
+  <span><a href="https://github.com/SahilBhati/ai-engineering-labs" target="_blank" rel="noopener">GitHub ↗</a> · <a href="../llms.txt">llms.txt</a></span>
+</div></footer>
+</main>
+</div>
+<script>
+(function(){
+  // Filter: show entries whose text contains every typed word; hide groups left empty.
+  const inp = document.getElementById("glFilter"), count = document.getElementById("glCount"), empty = document.getElementById("glEmpty");
+  const entries = [...document.querySelectorAll(".gl-entry")].map(el => ({el, text: el.textContent.toLowerCase()}));
+  const groups = [...document.querySelectorAll(".gl-group")], jump = document.querySelector(".gl-jump");
+  function apply(){
+    const words = inp.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for(const e of entries){ const ok = words.every(w => e.text.includes(w)); e.el.hidden = !ok; if(ok) shown++; }
+    for(const g of groups) g.hidden = !g.querySelector(".gl-entry:not([hidden])");
+    jump.hidden = words.length > 0;
+    count.textContent = words.length ? shown + " of " + entries.length + " terms" : entries.length + " terms";
+    empty.hidden = shown > 0;
+  }
+  inp.addEventListener("input", apply);
+  inp.addEventListener("keydown", e => { if(e.key === "Escape"){ inp.value = ""; apply(); } });
+  apply();
+})();
+</script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

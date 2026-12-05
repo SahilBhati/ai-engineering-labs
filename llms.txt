@@ -6,6 +6,7 @@
 
 - [Home](index.md)
 - [Lessons](lessons/index.md): course "LLM Foundations for engineers"
+- [Glossary](glossary/index.md): plain definitions of every lesson term, linked to the step that teaches it
 - [Tools](tools/index.md)
 - [Write-ups](writeups/index.md)
 - [About](about.md)
