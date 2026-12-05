@@ -254,3 +254,5 @@ header.site{view-transition-name:site-header}
 .gl-link{font-size:.8125rem; font-weight:500; align-self:flex-start; margin-top:auto; padding-top:4px}
 .gl-entry:target{border-color:var(--link); box-shadow:0 0 0 1px var(--link)}
 .gl-group[hidden], .gl-entry[hidden], .gl-jump[hidden]{display:none}
+/* Wide pages (glossary): no max width, so the card grid adds columns on big screens */
+.layout main .wrap.wide, html.nav-collapsed .layout main .wrap.wide{max-width:none}
