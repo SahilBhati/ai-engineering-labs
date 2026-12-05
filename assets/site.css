@@ -125,7 +125,7 @@ footer.site .wrap{display:flex; flex-wrap:wrap; gap:10px 24px; justify-content:s
 .sidenav .off em, .sidenav .ext{margin-left:auto; font:600 .75rem var(--font-body); font-style:normal; text-transform:uppercase; letter-spacing:.08em; color:var(--muted)}
 .layout main .wrap{max-width:1240px; margin-inline:0; padding-inline:48px}
 header.site .wrap{max-width:none; padding-inline:24px}
-@media (max-width:900px){ .layout{grid-template-columns:1fr} .sidenav{display:none} .layout main .wrap{padding-inline:24px} }
+@media (max-width:900px){ .layout{grid-template-columns:minmax(0,1fr)} .sidenav{display:none} .layout main .wrap{padding-inline:24px} }
 
 /* Typed labels: what a row is, at a glance (e.g. INTERACTIVE · 19 STEPS · ~25 MIN) */
 .typed{font:600 .75rem var(--font-body); letter-spacing:.08em; text-transform:uppercase; color:var(--link); margin:0}
@@ -229,30 +229,49 @@ header.site{view-transition-name:site-header}
 .cmd-row code{font:400 .9375rem var(--font-mono); color:var(--ink)}
 .cmd .copy{cursor:pointer}
 
-/* Glossary: filter box, group jump links, one entry per row */
-.gl-tools{display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px 20px; margin-bottom:16px}
-.gl-filter{display:flex; flex-direction:column; gap:6px; flex:1; max-width:460px}
-.gl-filter span{font:600 .75rem var(--font-body); letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
-.gl-filter input{width:100%; font:1rem var(--font-body); padding:10px 12px; border-radius:8px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink)}
-.gl-count{font:600 .875rem var(--font-body); color:var(--muted); padding-bottom:10px}
-.gl-jump{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px}
-.gl-jump a{font-size:.875rem; padding:6px 10px; border:1px solid var(--line); border-radius:6px; text-decoration:none; color:var(--link); background:var(--surface)}
-.gl-jump a:hover{border-color:var(--link)}
+/* Glossary: sticky filter bar, shared-border card grid, cards that open in place */
+.sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.gl-bar{position:sticky; top:60px; z-index:5; display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; padding:12px 0; margin-top:28px; background:var(--bg); border-bottom:1px solid var(--line); transition:top 200ms cubic-bezier(0.2,0,0,1)}
+html.hdr-hidden .gl-bar{top:0}
+.gl-filter{flex:0 1 340px; min-width:220px}
+.gl-filter input{width:100%; font:.9375rem var(--font-body); padding:9px 12px; border-radius:8px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink)}
+.gl-jump{display:flex; flex-wrap:wrap; gap:4px; flex:1 1 420px; min-width:0}
+.gl-jump a{flex:none; white-space:nowrap; display:inline-flex; gap:6px; align-items:baseline; font-size:.875rem; padding:6px 10px; border-radius:6px; text-decoration:none; color:var(--ink)}
+.gl-jump a span{font-size:.75rem; font-weight:600; color:var(--muted)}
+.gl-jump a:hover{background:var(--surface)}
+.gl-jump a[aria-current]{background:var(--surface); box-shadow:inset 0 0 0 1px var(--line); color:var(--link)}
+.gl-jump a.off{color:var(--muted); opacity:.5; pointer-events:none}
+.gl-count{font:600 .8125rem var(--font-body); color:var(--muted); margin-left:auto}
 .gl-empty{font-size:1.0625rem; color:var(--muted); padding:24px 0}
-.gl-group{padding-top:40px; scroll-margin-top:72px}
-.gl-group h2{font-size:1.5rem; margin-bottom:8px}
-.gl-group > .muted{margin-bottom:4px}
-/* Cards fill the row (3 on a wide screen) and wrap to the next row as space shrinks */
-.gl-list{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:12px; margin-top:16px}
-.gl-entry{display:flex; flex-direction:column; gap:6px; padding:16px 18px; background:var(--surface); border:1px solid var(--line); border-radius:10px; font-size:.9375rem; line-height:1.5; scroll-margin-top:72px}
-.gl-entry h3{font-size:1.0625rem; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px}
-.gl-anchor{color:var(--ink); text-decoration:none}
-.gl-anchor:hover{color:var(--link); text-decoration:underline}
-.gl-full{font-weight:400; font-size:.9375rem; color:var(--muted); letter-spacing:0}
-.gl-like{color:var(--ink)}
+.gl-group{padding-top:36px; scroll-margin-top:130px}
+.gl-group-head{display:flex; justify-content:space-between; align-items:baseline; gap:16px}
+.gl-group h2{font-size:1.375rem}
+.gl-n{font:600 .75rem var(--font-body); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); white-space:nowrap}
+.gl-note{margin-top:6px; font-size:.9375rem}
+/* Shared borders: 1px gaps, each card draws a 1px ring that overlaps its neighbour's */
+.gl-list{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:1px; margin:14px 1px 1px}
+.gl-entry{display:flex; flex-direction:column; gap:8px; padding:18px 20px; background:var(--surface); box-shadow:0 0 0 1px var(--line); cursor:pointer; scroll-margin-top:140px; transition:background-color 120ms ease}
+.gl-entry:hover{background:color-mix(in srgb, var(--surface) 92%, var(--link))}
+.gl-entry h3{font-size:1.0625rem; margin:0}
+.gl-toggle{all:unset; display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px; width:100%; cursor:pointer; color:var(--ink); font-weight:600; letter-spacing:-.01em}
+.gl-toggle:focus-visible{outline:2px solid var(--link); outline-offset:4px; border-radius:4px}
+.gl-full{font-weight:400; font-size:.875rem; color:var(--muted); letter-spacing:0}
+.gl-sign{margin-left:auto; width:16px; height:16px; position:relative; align-self:center; color:var(--link)}
+.gl-sign::before, .gl-sign::after{content:""; position:absolute; left:3px; right:3px; top:7px; height:2px; border-radius:1px; background:currentColor; transition:transform 160ms ease}
+.gl-sign::after{transform:rotate(90deg)}
+.gl-entry.open .gl-sign::after{transform:rotate(0deg)}
+.gl-def{font-size:.9375rem; line-height:1.55; color:var(--ink)}
+.gl-more{display:flex; flex-direction:column; gap:8px; padding-top:10px; border-top:1px dashed var(--line)}
+.gl-more[hidden]{display:none}
+.gl-like{font-size:.9375rem; line-height:1.55}
 .gl-like span{font:600 .75rem var(--font-body); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-right:8px}
-.gl-link{font-size:.8125rem; font-weight:500; align-self:flex-start; margin-top:auto; padding-top:4px}
-.gl-entry:target{border-color:var(--link); box-shadow:0 0 0 1px var(--link)}
-.gl-group[hidden], .gl-entry[hidden], .gl-jump[hidden]{display:none}
+.gl-link{font-size:.875rem; font-weight:500; align-self:flex-start; cursor:pointer}
+.gl-entry:target{box-shadow:0 0 0 2px var(--link); position:relative; z-index:1}
+.gl-group[hidden], .gl-entry[hidden]{display:none}
+@media (max-width:700px){ .gl-filter{flex:1 1 100%}
+  .gl-jump{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; -webkit-mask-image:linear-gradient(to right, #000 85%, transparent); mask-image:linear-gradient(to right, #000 85%, transparent)}
+  .gl-jump::-webkit-scrollbar{display:none} .gl-count{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)} }
+@media (prefers-reduced-motion: reduce){ .gl-bar, .gl-entry, .gl-sign::before, .gl-sign::after{transition:none} }
+
 /* Wide pages (glossary): no max width, so the card grid adds columns on big screens */
 .layout main .wrap.wide, html.nav-collapsed .layout main .wrap.wide{max-width:none}
