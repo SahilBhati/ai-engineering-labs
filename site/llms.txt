@@ -7,6 +7,7 @@
 - [Home](index.md)
 - [Lessons](lessons/index.md): course "LLM Foundations for engineers"
 - [Glossary](glossary/index.md): plain definitions of every lesson term, linked to the step that teaches it
+- [Data structures](data-structures/index.md): what Java, Python and JavaScript ship for each interview data structure, operation costs, and when to build your own
 - [Tools](tools/index.md)
 - [Write-ups](writeups/index.md)
 - [About](about.md)

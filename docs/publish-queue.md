@@ -24,6 +24,7 @@ mandatory.
 | 4 | Lesson 2: the transformer block, sampling, the KV cache (interactive, no answer store) | `publish-staging/lesson-1.4-1.6.html` | published (2026-11-02) |
 | 3 | AGF docs: README refresh for the profile mechanism, plus `docs/agf.md` explaining the factory model | `tools/agf/` | proposed |
 | 5 | Glossary page `site/glossary/`: lesson terms plus hardware and serving terms, each linked to the step that teaches it (brief: owner handoff 2026-12-04) | lesson pages, quiz banks | published (2026-12-04) |
+| 6 | Data structures reference `site/data-structures/`: 13 structures, built-ins and costs for Java, Python and JavaScript (language picker, remembered), doc links per language, problem → structure table (brief: owner handoff 2026-12-07) | Java SE 21 API docs, docs.python.org, MDN | published (2026-12-09) |
 
 ## Site brief (approved by the owner with item 1, 2026-11-02)
 
