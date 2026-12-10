@@ -275,3 +275,39 @@ html.hdr-hidden .gl-bar{top:0}
 
 /* Wide pages (glossary): no max width, so the card grid adds columns on big screens */
 .layout main .wrap.wide, html.nav-collapsed .layout main .wrap.wide{max-width:none}
+
+/* Data structures reference: glossary bar and filter, full-width entries, a language picker */
+.ds-rule{margin-top:24px; max-width:860px; padding:14px 18px; border-left:3px solid var(--accent); background:var(--surface); border-radius:0 8px 8px 0}
+.ds-rule p{margin:0; font-size:.9375rem; line-height:1.55}
+.ds-picker{display:inline-flex; flex:none; border:1px solid var(--line-strong); border-radius:8px; overflow:hidden}
+.ds-pick{font:600 .875rem var(--font-body); padding:8px 14px; border:0; background:var(--surface); color:var(--ink); cursor:pointer}
+.ds-pick + .ds-pick{border-left:1px solid var(--line)}
+.ds-pick[aria-pressed="true"]{background:var(--link); color:var(--link-ink)}
+.ds-pick:focus-visible{outline:2px solid var(--link); outline-offset:-2px}
+.ds-list{display:flex; flex-direction:column; gap:16px; margin-top:14px}
+.ds-entry{display:grid; grid-template-columns:minmax(0,1fr); gap:18px 32px; padding:22px 24px; background:var(--surface); border:1px solid var(--line); border-radius:10px; scroll-margin-top:140px}
+.ds-entry:target{box-shadow:0 0 0 2px var(--link)}
+.ds-entry[hidden]{display:none}
+@media (min-width:1100px){ .ds-entry{grid-template-columns:minmax(0,5fr) minmax(0,7fr)} }
+.ds-entry h3{margin:0 0 6px; font-size:1.1875rem; display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px}
+.ds-about{display:flex; flex-direction:column; gap:12px; min-width:0}
+.ds-ops{width:100%; border-collapse:collapse; font-size:.875rem}
+.ds-ops th, .ds-ops td, .ds-ptable th, .ds-ptable td{text-align:left; vertical-align:top; padding:6px 10px 6px 0; border-bottom:1px solid var(--line)}
+.ds-ops th, .ds-ptable th{font:600 .75rem var(--font-body); letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.ds-ops td:last-child{font-family:var(--font-mono); font-size:.8125rem; white-space:nowrap}
+.ds-build, .ds-src, .ds-docs, .ds-builtin{margin:0; font-size:.9375rem; line-height:1.55}
+.ds-src, .ds-docs{font-size:.8125rem}
+.ds-build span, .ds-src span, .ds-docs span, .ds-builtin span{display:block; font:600 .72rem var(--font-body); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:2px}
+.ds-builtin span{color:var(--link)}
+.ds-langs{min-width:0}
+.ds-impl{display:none; flex-direction:column; gap:12px; min-width:0}
+html[data-ds-lang="java"] .ds-impl[data-l="java"], html[data-ds-lang="python"] .ds-impl[data-l="python"], html[data-ds-lang="js"] .ds-impl[data-l="js"], html:not([data-ds-lang]) .ds-impl[data-l="java"]{display:flex}
+.ds-code{margin:0; font:400 .8125rem/1.6 var(--font-mono); color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:14px 16px; overflow-x:auto; white-space:pre}
+.ds-gotchas{margin:0; padding-left:18px; font-size:.9rem; line-height:1.55}
+.ds-gotchas li + li{margin-top:4px}
+.ds-entry code, .ds-ptable code, .ds-rule code{font-family:var(--font-mono); font-size:.85em}
+.ds-table-wrap{overflow-x:auto; margin-top:14px}
+.ds-ptable{width:100%; min-width:620px; border-collapse:collapse; font-size:.9rem}
+.ds-num{font:600 .8125rem var(--font-mono); color:var(--link); margin-right:8px}
+.ds-foot{margin-top:36px; font-size:.875rem; color:var(--muted)}
+@media (max-width:700px){ .ds-entry{padding:18px 16px} .ds-picker{flex:1 1 100%} .ds-pick{flex:1} }

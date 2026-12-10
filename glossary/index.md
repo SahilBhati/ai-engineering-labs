@@ -2,6 +2,8 @@
 
 Plain definitions of the terms used in the lessons. Each entry: the term, a definition in two sentences or less, an everyday comparison, and the lesson step (or source) that explains it.
 
+For coding interviews, see [Data structures](../data-structures/index.md).
+
 ## Lesson 1 · Tokens, embeddings, attention
 
 ### Token

@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data structures for interview coding · AI Engineering Labs</title>
+<meta name="description" content="The data structures interview problems use, with what Java, Python and JavaScript ship, the cost of each operation, and when to build your own.">
+<link rel="stylesheet" href="../assets/site.css">
+<script>(function(){var r=document.documentElement;try{r.dataset.theme=localStorage.getItem("ael-theme")||"light";if(localStorage.getItem("ael-nav")==="0")r.classList.add("nav-collapsed");var l=localStorage.getItem("ael-ds-lang");r.dataset.dsLang=(l==="python"||l==="js")?l:"java";}catch(e){r.dataset.theme="light";r.dataset.dsLang="java";}})();</script>
+<link rel="alternate" type="text/markdown" href="index.md">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <button class="icon-btn" id="navBtn" aria-controls="sidenav" aria-expanded="true" aria-label="Collapse sidebar"><span aria-hidden="true">☰</span></button>
+  <a class="brand" href="../">AI Engineering <span>Labs</span></a>
+  <nav class="site" aria-label="Main"><a href="../lessons/">Lessons</a><a href="../glossary/">Glossary</a><a href="../data-structures/" aria-current="page">Data structures</a><a href="../writeups/">Write-ups</a><a href="../tools/">Tools</a><a href="../about.html">About</a></nav>
+  <div class="header-cta"><a class="gh" href="https://github.com/SahilBhati/ai-engineering-labs" target="_blank" rel="noopener">GitHub ↗</a><button class="btn small" id="themeBtn" aria-pressed="false">Dark mode</button><a class="btn primary small" href="../lessons/llm-foundations-1/">Start lesson 1</a></div>
+</div></header>
+<div class="layout">
+<aside class="sidenav" id="sidenav" aria-label="Site sections"><div class="grp"><p class="lbl">Start here</p><a href="../index.html">Home</a><a href="../about.html">About</a></div><div class="grp"><p class="lbl">Course · LLM Foundations</p><a href="../lessons/">All lessons</a><a href="../glossary/">Glossary</a><a href="../lessons/llm-foundations-1/"><span class="num">01</span>Tokens, embeddings, attention</a><a href="../lessons/llm-foundations-2/"><span class="num">02</span>The block, sampling, the KV cache</a><a href="../lessons/llm-foundations-3/"><span class="num">03</span>Training and inference economics</a><a href="../lessons/llm-foundations-4/"><span class="num">04</span>Give the model knowledge</a><a href="../lessons/llm-foundations-5/"><span class="num">05</span>Give the model hands</a></div><div class="grp"><p class="lbl">Reference</p><a href="../data-structures/" aria-current="page">Data structures</a></div><div class="grp"><p class="lbl">Built along the way</p><a href="../tools/">All tools</a><a href="../tools/agf/"><span class="num">01</span>AGF</a><a href="https://github.com/SahilBhati/ai-engineering-labs/tree/main/tools/usage-tracker" target="_blank" rel="noopener"><span class="num">02</span>usage-tracker<em class="ext">↗</em></a><span class="off"><span class="num">03</span>Mini LLM serving gateway<em>building</em></span></div><div class="grp"><p class="lbl">Write-ups</p><a href="../writeups/">All write-ups</a></div></aside>
+<main>
+<section class="band"><div class="wrap wide">
+  <div class="section-head"><div class="copy"><span class="eyebrow">Reference</span><h1>Data structures for interview coding</h1><p class="lede">What Java, Python and JavaScript ship for each structure, what each operation costs, and when you're expected to build it yourself. Pick a language; the page remembers it.</p></div></div>
+  <aside class="ds-rule" aria-label="The library rule"><p><strong>The library rule.</strong> Use the collections that aren't the point of the problem, and build the one that is. In an LRU cache the hash map is a tool and the linked list is the point, so you take the map from the library and write the list.</p></aside>
+  <div class="gl-bar">
+    <div class="ds-picker" role="group" aria-label="Language"><button type="button" class="ds-pick" data-lang="java" aria-pressed="true">Java</button><button type="button" class="ds-pick" data-lang="python" aria-pressed="false">Python</button><button type="button" class="ds-pick" data-lang="js" aria-pressed="false">JavaScript</button></div>
+    <label class="gl-filter"><span class="sr-only">Filter structures</span><input id="glFilter" type="search" placeholder="Filter: heap, floor, O(n), deque…" autocomplete="off" aria-describedby="glCount"></label>
+    <nav class="gl-jump" aria-label="Sections"><a href="#lookup">Lookup<span>2</span></a><a href="#lines">Lines<span>5</span></a><a href="#order">Order<span>3</span></a><a href="#build">Build it<span>3</span></a><a href="#problems">Problems<span>12</span></a></nav>
+    <p class="gl-count" id="glCount" aria-live="polite">13 structures</p>
+  </div>
+  <p class="gl-empty" id="glEmpty" hidden>No structure matches. Try a shorter word.</p>
+<section class="gl-group" id="lookup" aria-labelledby="lookup-h">
+  <div class="gl-group-head"><h2 id="lookup-h">Lookup</h2><span class="gl-n">2 structures</span></div>
+  <p class="gl-note">Find a key or a member in constant time on average.</p>
+  <div class="ds-list">
+<article class="ds-entry" id="hash-map">
+  <div class="ds-about">
+    <h3>Hash map<span class="gl-full">dictionary</span></h3>
+    <p class="gl-def">Maps each key to a value. A hash of the key picks a bucket, so lookups skip the other keys.</p>
+    <table class="ds-ops"><thead><tr><th scope="col">Operation</th><th scope="col">Cost</th></tr></thead><tbody><tr><td>get, put, remove, contains</td><td>O(1) average</td></tr><tr><td>same, when many keys collide</td><td>O(n) worst</td></tr><tr><td>iterate all</td><td>O(n)</td></tr></tbody></table>
+    <p class="ds-build"><span>In an interview</span>Use the built-in. It&#x27;s almost never the point of the problem.</p>
+    <p class="ds-src"><span>Costs from</span><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html" target="_blank" rel="noopener">Java HashMap ↗</a> · <a href="https://docs.python.org/3/builtins/time-complexity.html" target="_blank" rel="noopener">Python time complexity ↗</a></p>
+  </div>
+  <div class="ds-langs">
+    <div class="ds-impl" data-l="java">
+      <p class="ds-builtin"><span>Java</span><code>HashMap</code></p>
+      <pre class="ds-code"><code class="language-java">Map&lt;String, Integer&gt; count = new HashMap&lt;&gt;();
+count.merge(word, 1, Integer::sum);          // add 1, or start at 1
+int n = count.getOrDefault(&quot;x&quot;, 0);
+Map&lt;Integer, List&lt;Integer&gt;&gt; g = new HashMap&lt;&gt;();
+g.computeIfAbsent(u, k -&gt; new ArrayList&lt;&gt;()).add(v);</code></pre>
+      <ul class="ds-gotchas"><li>No iteration order, and the order can change over time. Need order? <code>LinkedHashMap</code> (insertion or access) or <code>TreeMap</code> (sorted).</li><li>O(1) assumes the hash spreads keys well; that caveat is in the docs.</li><li>Allows one <code>null</code> key and <code>null</code> values.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html" target="_blank" rel="noopener">HashMap ↗</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html" target="_blank" rel="noopener">Map ↗</a></p>
+    </div>
+    <div class="ds-impl" data-l="python">
+      <p class="ds-builtin"><span>Python</span><code>dict</code>, plus <code>collections.Counter</code> and <code>defaultdict</code></p>
+      <pre class="ds-code"><code class="language-python">count = {}
+count[w] = count.get(w, 0) + 1
+from collections import Counter, defaultdict
+Counter(&quot;abca&quot;)[&quot;a&quot;]            # 2; a missing key counts 0
+g = defaultdict(list); g[u].append(v)</code></pre>
+      <ul class="ds-gotchas"><li>Iterates in insertion order, guaranteed since Python 3.7.</li><li><code>d[key]</code> on a missing key raises <code>KeyError</code>; <code>Counter</code> returns 0 instead.</li><li><code>defaultdict.get(k)</code> returns <code>None</code> and doesn&#x27;t create the key; only <code>d[k]</code> calls the factory.</li><li>Worst case O(n) per operation when every key hashes to the same value (official time-complexity page).</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://docs.python.org/3/library/stdtypes.html#dict" target="_blank" rel="noopener">dict ↗</a> · <a href="https://docs.python.org/3/library/collections.html" target="_blank" rel="noopener">collections ↗</a></p>
+    </div>
+    <div class="ds-impl" data-l="js">
+      <p class="ds-builtin"><span>JavaScript</span><code>Map</code></p>
+      <pre class="ds-code"><code class="language-javascript">const count = new Map();
+count.set(w, (count.get(w) || 0) + 1);
+count.has(&quot;x&quot;);   // true or false
+count.get(&quot;x&quot;);   // undefined if missing</code></pre>
+      <ul class="ds-gotchas"><li>Prefer <code>Map</code> to a plain object: object keys are only strings or symbols, <code>Map</code> keys can be any value.</li><li>Keys compare by identity: two equal arrays are two keys. Use a string key such as <code>`${r},${c}`</code>.</li><li>The spec only requires sublinear average access; engines use hash tables, so treat it as O(1).</li><li>Iterates in insertion order.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map" target="_blank" rel="noopener">Map ↗</a></p>
+    </div>
+  </div>
+</article>
+<article class="ds-entry" id="hash-set">
+  <div class="ds-about">
+    <h3>Hash set<span class="gl-full">set</span></h3>
+    <p class="gl-def">A hash map with keys and no values: answers “have I seen this?” in one step.</p>
+    <table class="ds-ops"><thead><tr><th scope="col">Operation</th><th scope="col">Cost</th></tr></thead><tbody><tr><td>add, remove, contains</td><td>O(1) average</td></tr><tr><td>iterate all</td><td>O(n)</td></tr></tbody></table>
+    <p class="ds-build"><span>In an interview</span>Use the built-in.</p>
+    <p class="ds-src"><span>Costs from</span><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashSet.html" target="_blank" rel="noopener">Java HashSet ↗</a> · <a href="https://docs.python.org/3/builtins/time-complexity.html" target="_blank" rel="noopener">Python time complexity ↗</a></p>
+  </div>
+  <div class="ds-langs">
+    <div class="ds-impl" data-l="java">
+      <p class="ds-builtin"><span>Java</span><code>HashSet</code></p>
+      <pre class="ds-code"><code class="language-java">Set&lt;Integer&gt; seen = new HashSet&lt;&gt;();
+if (!seen.add(x)) { /* x was already there */ }
+seen.contains(x);
+seen.remove(x);</code></pre>
+      <ul class="ds-gotchas"><li><code>add</code> returns <code>false</code> when the element was already present: a free duplicate check.</li><li>No iteration order. Sorted set: <code>TreeSet</code> (log(n) <code>add</code>, <code>remove</code>, <code>contains</code>, plus <code>floor</code> and <code>ceiling</code>).</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashSet.html" target="_blank" rel="noopener">HashSet ↗</a></p>
+    </div>
+    <div class="ds-impl" data-l="python">
+      <p class="ds-builtin"><span>Python</span><code>set</code></p>
+      <pre class="ds-code"><code class="language-python">seen = set()
+seen.add(x)
+x in seen          # O(1) average
+seen.discard(x)    # no error if missing</code></pre>
+      <ul class="ds-gotchas"><li><code>remove(x)</code> raises <code>KeyError</code> if <code>x</code> is missing; <code>discard(x)</code> doesn&#x27;t.</li><li>Unordered: don&#x27;t rely on iteration order.</li><li>Members must be hashable: a <code>list</code> can&#x27;t go in, a <code>tuple</code> can.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://docs.python.org/3/library/stdtypes.html#set" target="_blank" rel="noopener">set ↗</a> · <a href="https://docs.python.org/3/tutorial/datastructures.html#sets" target="_blank" rel="noopener">Tutorial: sets ↗</a></p>
+    </div>
+    <div class="ds-impl" data-l="js">
+      <p class="ds-builtin"><span>JavaScript</span><code>Set</code></p>
+      <pre class="ds-code"><code class="language-javascript">const seen = new Set();
+seen.add(x);
+seen.has(x);
+seen.delete(x);</code></pre>
+      <ul class="ds-gotchas"><li>Same identity rule as <code>Map</code>: <code>[1, 2]</code> and <code>[1, 2]</code> are two members. Use string keys.</li><li>Iterates in insertion order; a member deleted and re-added goes to the end.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set" target="_blank" rel="noopener">Set ↗</a></p>
+    </div>
+  </div>
+</article>
+  </div>
+</section>
+<section class="gl-group" id="lines" aria-labelledby="lines-h">
+  <div class="gl-group-head"><h2 id="lines-h">Lines</h2><span class="gl-n">5 structures</span></div>
+  <p class="gl-note">Items in a row: reach the ends cheaply, the middle not.</p>
+  <div class="ds-list">
+<article class="ds-entry" id="dynamic-array">
+  <div class="ds-about">
+    <h3>Dynamic array<span class="gl-full">list, vector</span></h3>
+    <p class="gl-def">A contiguous array that grows by copying into a bigger one. Index access is instant; inserting near the front shifts everything after it.</p>
+    <table class="ds-ops"><thead><tr><th scope="col">Operation</th><th scope="col">Cost</th></tr></thead><tbody><tr><td>get, set by index</td><td>O(1)</td></tr><tr><td>append at the end</td><td>O(1) amortized</td></tr><tr><td>insert or remove at index k</td><td>O(n − k)</td></tr><tr><td>search by value</td><td>O(n)</td></tr></tbody></table>
+    <p class="ds-build"><span>In an interview</span>Use the built-in.</p>
+    <p class="ds-src"><span>Costs from</span><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html" target="_blank" rel="noopener">Java ArrayList ↗</a> · <a href="https://docs.python.org/3/builtins/time-complexity.html" target="_blank" rel="noopener">Python time complexity ↗</a></p>
+  </div>
+  <div class="ds-langs">
+    <div class="ds-impl" data-l="java">
+      <p class="ds-builtin"><span>Java</span><code>ArrayList</code></p>
+      <pre class="ds-code"><code class="language-java">List&lt;Integer&gt; a = new ArrayList&lt;&gt;();
+a.add(7);                   // amortized O(1)
+int x = a.get(0); a.set(0, 9);
+a.remove(a.size() - 1);     // by index; O(1) at the end</code></pre>
+      <ul class="ds-gotchas"><li><code>remove(int)</code> removes by index, <code>remove(Object)</code> by value. On a <code>List&lt;Integer&gt;</code>, <code>a.remove(3)</code> removes index 3; write <code>a.remove(Integer.valueOf(3))</code> for the value.</li><li>Removing by index shifts every later element left: O(n) near the front.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html" target="_blank" rel="noopener">ArrayList ↗</a></p>
+    </div>
+    <div class="ds-impl" data-l="python">
+      <p class="ds-builtin"><span>Python</span><code>list</code></p>
+      <pre class="ds-code"><code class="language-python">a = []
+a.append(7)        # amortized O(1)
+a[-1]              # last item
+a.pop()            # O(1) from the end
+a.pop(0)           # O(n): moves every other item</code></pre>
+      <ul class="ds-gotchas"><li><code>pop(k)</code> and <code>insert(k, x)</code> cost O(n − k): free at the end, O(n) at the front.</li><li><code>[[]] * n</code> makes n references to one list. Use <code>[[] for _ in range(n)]</code>.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://docs.python.org/3/library/stdtypes.html#list" target="_blank" rel="noopener">list ↗</a> · <a href="https://docs.python.org/3/builtins/time-complexity.html" target="_blank" rel="noopener">Time complexity ↗</a></p>
+    </div>
+    <div class="ds-impl" data-l="js">
+      <p class="ds-builtin"><span>JavaScript</span><code>Array</code></p>
+      <pre class="ds-code"><code class="language-javascript">const a = [];
+a.push(7);
+a.at(-1);          // last item
+a.pop();           // undefined if empty
+a.sort((x, y) =&gt; x - y);   // numbers need a compare function</code></pre>
+      <ul class="ds-gotchas"><li><strong>O(n) here:</strong> <code>shift()</code> and <code>unshift()</code> move every other element by one (MDN describes the shift; it gives no Big-O).</li><li><code>sort()</code> with no compare function sorts as strings: <code>[10, 9, 80]</code> becomes <code>[10, 80, 9]</code>.</li><li><code>a[-1]</code> is <code>undefined</code>; use <code>a.at(-1)</code>.</li><li><code>new Array(n).fill([])</code> shares one inner array. Use <code>Array.from({ length: n }, () =&gt; [])</code>.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array" target="_blank" rel="noopener">Array ↗</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/shift" target="_blank" rel="noopener">shift ↗</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort" target="_blank" rel="noopener">sort ↗</a></p>
+    </div>
+  </div>
+</article>
+<article class="ds-entry" id="stack">
+  <div class="ds-about">
+    <h3>Stack<span class="gl-full">LIFO</span></h3>
+    <p class="gl-def">Last in, first out: you only touch the top. Use it for undo, matching brackets, and depth-first search without recursion.</p>
+    <table class="ds-ops"><thead><tr><th scope="col">Operation</th><th scope="col">Cost</th></tr></thead><tbody><tr><td>push, pop, peek</td><td>O(1) amortized</td></tr></tbody></table>
+    <p class="ds-build"><span>In an interview</span>Use the built-in.</p>
+    <p class="ds-src"><span>Costs from</span><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayDeque.html" target="_blank" rel="noopener">Java ArrayDeque ↗</a> · <a href="https://docs.python.org/3/tutorial/datastructures.html#using-lists-as-stacks" target="_blank" rel="noopener">Python tutorial: lists as stacks ↗</a></p>
+  </div>
+  <div class="ds-langs">
+    <div class="ds-impl" data-l="java">
+      <p class="ds-builtin"><span>Java</span><code>ArrayDeque</code> (not <code>Stack</code>)</p>
+      <pre class="ds-code"><code class="language-java">Deque&lt;Integer&gt; st = new ArrayDeque&lt;&gt;();
+st.push(1);               // inserts at the front
+Integer top = st.peek();  // null if empty
+st.pop();                 // throws if empty</code></pre>
+      <ul class="ds-gotchas"><li>Use <code>ArrayDeque</code>, not <code>Stack</code>: the <code>Stack</code> docs themselves say to prefer <code>Deque</code>, and <code>ArrayDeque</code> is likely faster.</li><li><code>pop()</code> throws <code>NoSuchElementException</code> when empty; <code>peek()</code> returns <code>null</code>. Unboxing that <code>null</code> into an <code>int</code> throws.</li><li><code>ArrayDeque</code> rejects <code>null</code> elements.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayDeque.html" target="_blank" rel="noopener">ArrayDeque ↗</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Stack.html" target="_blank" rel="noopener">Stack ↗</a></p>
+    </div>
+    <div class="ds-impl" data-l="python">
+      <p class="ds-builtin"><span>Python</span><code>list</code></p>
+      <pre class="ds-code"><code class="language-python">st = []
+st.append(1)
+st[-1]             # peek
+st.pop()           # IndexError if empty</code></pre>
+      <ul class="ds-gotchas"><li>Check <code>if st:</code> before <code>st[-1]</code> or <code>st.pop()</code>: both raise <code>IndexError</code> on an empty list.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://docs.python.org/3/tutorial/datastructures.html#using-lists-as-stacks" target="_blank" rel="noopener">Lists as stacks ↗</a></p>
+    </div>
+    <div class="ds-impl" data-l="js">
+      <p class="ds-builtin"><span>JavaScript</span><code>Array</code></p>
+      <pre class="ds-code"><code class="language-javascript">const st = [];
+st.push(1);
+st.at(-1);         // peek
+st.pop();          // undefined if empty</code></pre>
+      <ul class="ds-gotchas"><li><code>pop()</code> on an empty array returns <code>undefined</code> instead of throwing, so a bug can run on silently.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push" target="_blank" rel="noopener">push ↗</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/pop" target="_blank" rel="noopener">pop ↗</a></p>
+    </div>
+  </div>
+</article>
+<article class="ds-entry" id="queue">
+  <div class="ds-about">
+    <h3>Queue<span class="gl-full">FIFO</span></h3>
+    <p class="gl-def">First in, first out: add at the back, take from the front. Breadth-first search runs on one.</p>
+    <table class="ds-ops"><thead><tr><th scope="col">Operation</th><th scope="col">Cost</th></tr></thead><tbody><tr><td>enqueue, dequeue, peek</td><td>O(1) amortized</td></tr></tbody></table>
+    <p class="ds-build"><span>In an interview</span>Java and Python: use the built-in. JavaScript has none: use an array plus a head index.</p>
+    <p class="ds-src"><span>Costs from</span><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayDeque.html" target="_blank" rel="noopener">Java ArrayDeque ↗</a> · <a href="https://docs.python.org/3/library/collections.html#collections.deque" target="_blank" rel="noopener">Python deque ↗</a></p>
+  </div>
+  <div class="ds-langs">
+    <div class="ds-impl" data-l="java">
+      <p class="ds-builtin"><span>Java</span><code>ArrayDeque</code></p>
+      <pre class="ds-code"><code class="language-java">Deque&lt;Integer&gt; q = new ArrayDeque&lt;&gt;();
+q.offer(1);
+Integer head = q.poll();     // null if empty
+while (!q.isEmpty()) { /* BFS */ }</code></pre>
+      <ul class="ds-gotchas"><li><code>offer</code>/<code>poll</code>/<code>peek</code> return <code>false</code> or <code>null</code> on failure; <code>add</code>/<code>remove()</code>/<code>element()</code> throw.</li><li>The docs say <code>ArrayDeque</code> is likely faster than <code>LinkedList</code> as a queue.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayDeque.html" target="_blank" rel="noopener">ArrayDeque ↗</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Queue.html" target="_blank" rel="noopener">Queue ↗</a></p>
+    </div>
+    <div class="ds-impl" data-l="python">
+      <p class="ds-builtin"><span>Python</span><code>collections.deque</code></p>
+      <pre class="ds-code"><code class="language-python">from collections import deque
+q = deque()
+q.append(1)
+q.popleft()        # IndexError if empty</code></pre>
+      <ul class="ds-gotchas"><li>Not <code>list.pop(0)</code>: that&#x27;s O(n), because every other item moves left.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://docs.python.org/3/library/collections.html#collections.deque" target="_blank" rel="noopener">deque ↗</a> · <a href="https://docs.python.org/3/tutorial/datastructures.html#using-lists-as-queues" target="_blank" rel="noopener">Lists as queues ↗</a></p>
+    </div>
+    <div class="ds-impl" data-l="js">
+      <p class="ds-builtin"><span>JavaScript</span>None: array plus a head index</p>
+      <pre class="ds-code"><code class="language-javascript">const q = []; let head = 0;
+q.push(x);                 // enqueue
+const front = q[head++];   // dequeue, O(1)
+const size = q.length - head;</code></pre>
+      <ul class="ds-gotchas"><li><strong>O(n) here:</strong> <code>q.shift()</code> moves every remaining element, so a BFS that shifts is O(n²).</li><li>The head index never frees memory. Fine for one search; for a long-lived queue, build a ring buffer.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array" target="_blank" rel="noopener">Array ↗</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/shift" target="_blank" rel="noopener">shift ↗</a></p>
+    </div>
+  </div>
+</article>
+<article class="ds-entry" id="deque">
+  <div class="ds-about">
+    <h3>Deque<span class="gl-full">double-ended queue</span></h3>
+    <p class="gl-def">A queue you can push and pop at both ends. Sliding-window problems keep a monotonic deque of candidates.</p>
+    <table class="ds-ops"><thead><tr><th scope="col">Operation</th><th scope="col">Cost</th></tr></thead><tbody><tr><td>push or pop at either end</td><td>O(1)</td></tr><tr><td>peek either end</td><td>O(1)</td></tr><tr><td>access the middle</td><td>O(n) (Python) or none (Java)</td></tr></tbody></table>
+    <p class="ds-build"><span>In an interview</span>Java and Python: use the built-in. JavaScript: build it.</p>
+    <p class="ds-src"><span>Costs from</span><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayDeque.html" target="_blank" rel="noopener">Java ArrayDeque ↗</a> · <a href="https://docs.python.org/3/library/collections.html#collections.deque" target="_blank" rel="noopener">Python deque ↗</a></p>
+  </div>
+  <div class="ds-langs">
+    <div class="ds-impl" data-l="java">
+      <p class="ds-builtin"><span>Java</span><code>ArrayDeque</code></p>
+      <pre class="ds-code"><code class="language-java">Deque&lt;Integer&gt; dq = new ArrayDeque&lt;&gt;();
+dq.offerFirst(1); dq.offerLast(2);
+dq.peekFirst(); dq.peekLast();   // 1, 2
+dq.pollFirst(); dq.pollLast();   // null if empty</code></pre>
+      <ul class="ds-gotchas"><li>No index access: <code>ArrayDeque</code> has no <code>get(i)</code>.</li><li><code>contains</code> and <code>remove(Object)</code> are linear.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayDeque.html" target="_blank" rel="noopener">ArrayDeque ↗</a></p>
+    </div>
+    <div class="ds-impl" data-l="python">
+      <p class="ds-builtin"><span>Python</span><code>collections.deque</code></p>
+      <pre class="ds-code"><code class="language-python">dq = deque([1, 2])
+dq.appendleft(0); dq.append(3)
+dq[0], dq[-1]      # peek both ends
+dq.popleft(); dq.pop()</code></pre>
+      <ul class="ds-gotchas"><li>Indexed access is O(1) at both ends but O(n) in the middle.</li><li><code>deque(maxlen=k)</code> drops items from the other end when full.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://docs.python.org/3/library/collections.html#collections.deque" target="_blank" rel="noopener">deque ↗</a></p>
+    </div>
+    <div class="ds-impl" data-l="js">
+      <p class="ds-builtin"><span>JavaScript</span>None: build it</p>
+      <pre class="ds-code"><code class="language-javascript">const dq = []; let head = 0;   // live items: dq[head..]
+dq.push(x);                     // back
+dq.pop();                       // back (check size first)
+dq[head++];                     // front
+// peek: dq[head], dq.at(-1); size: dq.length - head</code></pre>
+      <ul class="ds-gotchas"><li><strong>O(n) here:</strong> pushing at the front needs <code>unshift</code>. If you only push at the back (a monotonic deque), the head index is enough.</li><li>Need pushes at both ends? Build a ring buffer: a fixed array, a head and a size, indexes taken modulo the capacity.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array" target="_blank" rel="noopener">Array ↗</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/pop" target="_blank" rel="noopener">pop ↗</a></p>
+    </div>
+  </div>
+</article>
+<article class="ds-entry" id="linked-list">
+  <div class="ds-about">
+    <h3>Linked list<span class="gl-full">doubly linked list</span></h3>
+    <p class="gl-def">Nodes that point to their neighbours. Holding a node lets you unlink it in O(1); finding it takes a walk.</p>
+    <table class="ds-ops"><thead><tr><th scope="col">Operation</th><th scope="col">Cost</th></tr></thead><tbody><tr><td>insert or remove at a node you hold</td><td>O(1)</td></tr><tr><td>insert or remove at the head</td><td>O(1)</td></tr><tr><td>access by index, search</td><td>O(n)</td></tr></tbody></table>
+    <p class="ds-build"><span>In an interview</span>Build it when holding nodes is the point (LRU, LFU caches). Use sentinel head and tail nodes so there are no null checks.</p>
+    <p class="ds-src"><span>Costs from</span><a href="https://en.wikipedia.org/wiki/Linked_list" target="_blank" rel="noopener">Wikipedia: Linked list ↗</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/LinkedList.html" target="_blank" rel="noopener">Java LinkedList ↗</a></p>
+  </div>
+  <div class="ds-langs">
+    <div class="ds-impl" data-l="java">
+      <p class="ds-builtin"><span>Java</span><code>LinkedList</code> exists, but you can&#x27;t hold its nodes: build one</p>
+      <pre class="ds-code"><code class="language-java">class Node { int key, val; Node prev, next; Node(int k, int v) { key = k; val = v; } }
+Node head = new Node(0, 0), tail = new Node(0, 0);   // sentinels
+head.next = tail; tail.prev = head;
+void unlink(Node n) { n.prev.next = n.next; n.next.prev = n.prev; }</code></pre>
+      <ul class="ds-gotchas"><li><strong>O(n) here:</strong> <code>java.util.LinkedList</code> exposes no nodes, so <code>remove(Object)</code> walks from the head to find the element.</li><li>Index operations walk from whichever end is closer: <code>get(i)</code> is O(n).</li><li>As a plain queue or stack, <code>ArrayDeque</code> is faster.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/LinkedList.html" target="_blank" rel="noopener">LinkedList ↗</a></p>
+    </div>
+    <div class="ds-impl" data-l="python">
+      <p class="ds-builtin"><span>Python</span>None: build it</p>
+      <pre class="ds-code"><code class="language-python">class Node:
+    def __init__(self, key=0, val=0):
+        self.key, self.val, self.prev, self.next = key, val, None, None
+head, tail = Node(), Node(); head.next, tail.prev = tail, head
+def unlink(n): n.prev.next, n.next.prev = n.next, n.prev</code></pre>
+      <ul class="ds-gotchas"><li><code>collections.deque</code> is no substitute: you can&#x27;t hold a reference to a position inside it.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://docs.python.org/3/tutorial/classes.html" target="_blank" rel="noopener">Classes (tutorial) ↗</a></p>
+    </div>
+    <div class="ds-impl" data-l="js">
+      <p class="ds-builtin"><span>JavaScript</span>None: build it</p>
+      <pre class="ds-code"><code class="language-javascript">class Node { constructor(key, val) { this.key = key; this.val = val; this.prev = this.next = null; } }
+const head = new Node(), tail = new Node();   // sentinels
+head.next = tail; tail.prev = head;
+const unlink = n =&gt; { n.prev.next = n.next; n.next.prev = n.prev; };</code></pre>
+      <ul class="ds-gotchas"><li>No linked list in the standard library (MDN&#x27;s list of global objects has none).</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes" target="_blank" rel="noopener">Classes ↗</a></p>
+    </div>
+  </div>
+</article>
+  </div>
+</section>
+<section class="gl-group" id="order" aria-labelledby="order-h">
+  <div class="gl-group-head"><h2 id="order-h">Order</h2><span class="gl-n">3 structures</span></div>
+  <p class="gl-note">Keep items sorted, prioritized, or in the order they arrived.</p>
+  <div class="ds-list">
+<article class="ds-entry" id="heap">
+  <div class="ds-about">
+    <h3>Heap / priority queue<span class="gl-full">binary heap</span></h3>
+    <p class="gl-def">A tree stored in an array where each parent beats its children, so the best item is always at the root. Use it for “next smallest”, top-k and merging sorted streams.</p>
+    <table class="ds-ops"><thead><tr><th scope="col">Operation</th><th scope="col">Cost</th></tr></thead><tbody><tr><td>push</td><td>O(log n)</td></tr><tr><td>pop the top</td><td>O(log n)</td></tr><tr><td>peek the top</td><td>O(1)</td></tr><tr><td>build from n items</td><td>O(n)</td></tr><tr><td>remove or find an arbitrary item</td><td>O(n)</td></tr></tbody></table>
+    <p class="ds-build"><span>In an interview</span>Java and Python: use the built-in. JavaScript has none: build it (about 25 lines).</p>
+    <p class="ds-src"><span>Costs from</span><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html" target="_blank" rel="noopener">Java PriorityQueue ↗</a> · <a href="https://docs.python.org/3/library/heapq.html" target="_blank" rel="noopener">Python heapq ↗</a> · <a href="https://algs4.cs.princeton.edu/24pq/" target="_blank" rel="noopener">Algorithms 4e: priority queues ↗</a></p>
+  </div>
+  <div class="ds-langs">
+    <div class="ds-impl" data-l="java">
+      <p class="ds-builtin"><span>Java</span><code>PriorityQueue</code> (a min-heap)</p>
+      <pre class="ds-code"><code class="language-java">PriorityQueue&lt;Integer&gt; minH = new PriorityQueue&lt;&gt;();
+PriorityQueue&lt;Integer&gt; maxH = new PriorityQueue&lt;&gt;(Comparator.reverseOrder());
+PriorityQueue&lt;int[]&gt; byFirst = new PriorityQueue&lt;&gt;((a, b) -&gt; Integer.compare(a[0], b[0]));
+minH.offer(5); minH.peek(); minH.poll();   // poll: null if empty</code></pre>
+      <ul class="ds-gotchas"><li>Min-heap: the head is the least element. For a max-heap, pass <code>Comparator.reverseOrder()</code>.</li><li>Iterating or printing it is not in sorted order; only <code>poll</code> gives sorted order.</li><li><code>remove(Object)</code> and <code>contains</code> are linear.</li><li>Write <code>Integer.compare(a[0], b[0])</code>, not <code>a[0] - b[0]</code>: the subtraction overflows for large values of opposite sign.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html" target="_blank" rel="noopener">PriorityQueue ↗</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Comparator.html" target="_blank" rel="noopener">Comparator ↗</a></p>
+    </div>
+    <div class="ds-impl" data-l="python">
+      <p class="ds-builtin"><span>Python</span><code>heapq</code> (a min-heap over a list)</p>
+      <pre class="ds-code"><code class="language-python">import heapq
+h = []
+heapq.heappush(h, (prio, count, item))   # count breaks ties
+prio, _, item = heapq.heappop(h)         # smallest first
+h[0]                                     # peek</code></pre>
+      <ul class="ds-gotchas"><li>Functions over a plain <code>list</code>, not a class. <code>heapify(list)</code> builds a heap in place in linear time.</li><li>Min-heap only before Python 3.14: push <code>-x</code> for a max-heap. 3.14 added <code>heappush_max</code>, <code>heappop_max</code> and friends.</li><li>Tuples compare field by field: on a priority tie it compares the next field, which fails if items aren&#x27;t comparable. Put a counter second, as the docs suggest.</li><li><code>heappop</code> on an empty list raises <code>IndexError</code>.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://docs.python.org/3/library/heapq.html" target="_blank" rel="noopener">heapq ↗</a></p>
+    </div>
+    <div class="ds-impl" data-l="js">
+      <p class="ds-builtin"><span>JavaScript</span>None: build it</p>
+      <pre class="ds-code"><code class="language-javascript">// array heap: parent of i is (i - 1) &gt;&gt; 1, children 2i + 1 and 2i + 2
+push(x) { this.a.push(x); this.siftUp(this.a.length - 1); }
+pop() { const top = this.a[0], last = this.a.pop();
+        if (this.a.length) { this.a[0] = last; this.siftDown(0); }
+        return top; }</code></pre>
+      <ul class="ds-gotchas"><li>No built-in heap or priority queue in JavaScript.</li><li><strong>O(n log n) here:</strong> re-sorting an array on every push is the slow shortcut; say so if you take it.</li><li>Take a compare function <code>(a, b) =&gt; number</code> in the constructor, so one class serves min, max and tuple heaps.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array" target="_blank" rel="noopener">Array ↗</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/" target="_blank" rel="noopener">Global objects (no heap) ↗</a></p>
+    </div>
+  </div>
+</article>
+<article class="ds-entry" id="sorted-map">
+  <div class="ds-about">
+    <h3>Sorted map<span class="gl-full">ordered map, tree map</span></h3>
+    <p class="gl-def">Keys kept in sorted order, usually in a balanced tree. It answers “the largest key ≤ x” (floor) and “the smallest key ≥ x” (ceiling).</p>
+    <table class="ds-ops"><thead><tr><th scope="col">Operation</th><th scope="col">Cost</th></tr></thead><tbody><tr><td>get, put, remove</td><td>O(log n)</td></tr><tr><td>floor, ceiling</td><td>O(log n)</td></tr><tr><td>iterate in order</td><td>O(n)</td></tr></tbody></table>
+    <p class="ds-build"><span>In an interview</span>Java: use <code>TreeMap</code>. Python and JavaScript have none: a sorted list plus binary search usually does it.</p>
+    <p class="ds-src"><span>Costs from</span><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/TreeMap.html" target="_blank" rel="noopener">Java TreeMap ↗</a> · <a href="https://docs.python.org/3/library/bisect.html" target="_blank" rel="noopener">Python bisect ↗</a></p>
+  </div>
+  <div class="ds-langs">
+    <div class="ds-impl" data-l="java">
+      <p class="ds-builtin"><span>Java</span><code>TreeMap</code> (keys only: <code>TreeSet</code>)</p>
+      <pre class="ds-code"><code class="language-java">TreeMap&lt;Integer, String&gt; m = new TreeMap&lt;&gt;();
+m.put(10, &quot;a&quot;); m.put(20, &quot;b&quot;);
+Integer f = m.floorKey(15);     // 10; null if no key &lt;= 15
+Integer c = m.ceilingKey(15);   // 20; null if no key &gt;= 15
+m.firstKey(); m.lastKey();      // throw if empty</code></pre>
+      <ul class="ds-gotchas"><li>Orders by the keys&#x27; natural order or a <code>Comparator</code>. Compare <code>LinkedHashMap</code>, which orders by insertion or access.</li><li><code>floorKey</code> returns <code>null</code> when nothing fits: store it in an <code>Integer</code>, not an <code>int</code>.</li><li>The docs state log(n) for <code>containsKey</code>, <code>get</code>, <code>put</code> and <code>remove</code>; <code>floor</code> and <code>ceiling</code> are walks of the same tree.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/TreeMap.html" target="_blank" rel="noopener">TreeMap ↗</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/TreeSet.html" target="_blank" rel="noopener">TreeSet ↗</a></p>
+    </div>
+    <div class="ds-impl" data-l="python">
+      <p class="ds-builtin"><span>Python</span>None in the standard library: <code>bisect</code> on a sorted list</p>
+      <pre class="ds-code"><code class="language-python">import bisect
+keys = [10, 20, 30]                     # kept sorted
+i = bisect.bisect_right(keys, 15) - 1   # floor: keys[i] = 10; i == -1 means none
+j = bisect.bisect_left(keys, 15)        # ceiling: keys[j] = 20; j == len means none
+bisect.insort(keys, 25)                 # O(n): the insert shifts items</code></pre>
+      <ul class="ds-gotchas"><li><strong>O(n) here:</strong> search is O(log n) but <code>insort</code> is O(n), because the list insert dominates.</li><li>Keys that arrive in increasing order (timestamps) can just be appended: the list stays sorted.</li><li>The <code>bisect</code> docs point to the third-party Sorted Collections module; it isn&#x27;t in the standard library.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://docs.python.org/3/library/bisect.html" target="_blank" rel="noopener">bisect ↗</a></p>
+    </div>
+    <div class="ds-impl" data-l="js">
+      <p class="ds-builtin"><span>JavaScript</span>None: sorted array plus binary search</p>
+      <pre class="ds-code"><code class="language-javascript">// floor: index of the largest a[i] &lt;= x, or -1
+let lo = 0, hi = a.length - 1, ans = -1;
+while (lo &lt;= hi) { const mid = (lo + hi) &gt;&gt; 1;
+  if (a[mid] &lt;= x) { ans = mid; lo = mid + 1; } else hi = mid - 1; }</code></pre>
+      <ul class="ds-gotchas"><li><code>Map</code> keeps insertion order, not sorted order.</li><li><strong>O(n) here:</strong> inserting into a sorted array with <code>splice</code> shifts the later elements.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array" target="_blank" rel="noopener">Array ↗</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/splice" target="_blank" rel="noopener">splice ↗</a></p>
+    </div>
+  </div>
+</article>
+<article class="ds-entry" id="ordered-map">
+  <div class="ds-about">
+    <h3>Insertion- or access-ordered map<span class="gl-full">linked hash map</span></h3>
+    <p class="gl-def">A hash map that also remembers an order: when keys were inserted, or when they were last used. Least-recently-used (LRU) eviction is this structure.</p>
+    <table class="ds-ops"><thead><tr><th scope="col">Operation</th><th scope="col">Cost</th></tr></thead><tbody><tr><td>get, put, remove</td><td>O(1) average</td></tr><tr><td>move a key to the newest end</td><td>O(1)</td></tr><tr><td>evict the oldest</td><td>O(1)</td></tr></tbody></table>
+    <p class="ds-build"><span>In an interview</span>If it&#x27;s the point of the problem (design an LRU cache), build it: hash map plus doubly linked list. Otherwise use the built-in.</p>
+    <p class="ds-src"><span>Costs from</span><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/LinkedHashMap.html" target="_blank" rel="noopener">Java LinkedHashMap ↗</a> · <a href="https://docs.python.org/3/library/collections.html#collections.OrderedDict" target="_blank" rel="noopener">Python OrderedDict ↗</a></p>
+  </div>
+  <div class="ds-langs">
+    <div class="ds-impl" data-l="java">
+      <p class="ds-builtin"><span>Java</span><code>LinkedHashMap</code></p>
+      <pre class="ds-code"><code class="language-java">Map&lt;Integer, Integer&gt; lru = new LinkedHashMap&lt;&gt;(16, 0.75f, true) {   // true = access order
+    protected boolean removeEldestEntry(Map.Entry&lt;Integer, Integer&gt; e) {
+        return size() &gt; capacity; }                                       // evict after put
+};</code></pre>
+      <ul class="ds-gotchas"><li>Insertion order by default; the three-argument constructor with <code>true</code> gives access order, eldest first.</li><li>In insertion order, <code>put</code> on an existing key doesn&#x27;t move it.</li><li>In access order, <code>get</code> counts as a structural modification: don&#x27;t call it while iterating.</li><li>Ordering differs from <code>TreeMap</code>, which sorts by key.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/LinkedHashMap.html" target="_blank" rel="noopener">LinkedHashMap ↗</a></p>
+    </div>
+    <div class="ds-impl" data-l="python">
+      <p class="ds-builtin"><span>Python</span><code>collections.OrderedDict</code> (or a plain <code>dict</code>)</p>
+      <pre class="ds-code"><code class="language-python">from collections import OrderedDict
+od = OrderedDict()
+od[k] = v; od.move_to_end(k)            # mark k most recent
+oldest, _ = od.popitem(last=False)      # evict the oldest</code></pre>
+      <ul class="ds-gotchas"><li><code>move_to_end</code> raises <code>KeyError</code> if the key is missing.</li><li>A plain <code>dict</code> keeps insertion order but has no <code>move_to_end</code>: <code>d[k] = d.pop(k)</code> moves <code>k</code> to the end, and <code>next(iter(d))</code> is the oldest key.</li><li>Assigning to an existing key keeps its position.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://docs.python.org/3/library/collections.html#collections.OrderedDict" target="_blank" rel="noopener">OrderedDict ↗</a> · <a href="https://docs.python.org/3/library/stdtypes.html#dict" target="_blank" rel="noopener">dict ↗</a></p>
+    </div>
+    <div class="ds-impl" data-l="js">
+      <p class="ds-builtin"><span>JavaScript</span><code>Map</code> (insertion order)</p>
+      <pre class="ds-code"><code class="language-javascript">const m = new Map();
+m.delete(k); m.set(k, v);               // (re)insert at the newest end
+const oldest = m.keys().next().value;   // first inserted
+m.delete(oldest);</code></pre>
+      <ul class="ds-gotchas"><li><code>set</code> on an existing key updates it in place and keeps its position: delete first to move it to the end.</li><li>Insertion order only; there&#x27;s no access-order mode.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map" target="_blank" rel="noopener">Map ↗</a></p>
+    </div>
+  </div>
+</article>
+  </div>
+</section>
+<section class="gl-group" id="build" aria-labelledby="build-h">
+  <div class="gl-group-head"><h2 id="build-h">Build it</h2><span class="gl-n">3 structures</span></div>
+  <p class="gl-note">No language ships these. Each is about ten lines.</p>
+  <div class="ds-list">
+<article class="ds-entry" id="trie">
+  <div class="ds-about">
+    <h3>Trie<span class="gl-full">prefix tree</span></h3>
+    <p class="gl-def">A tree where each edge is one character, so words that share a prefix share a path. It answers “does any word start with this?” in time set by the prefix length, not the word count.</p>
+    <table class="ds-ops"><thead><tr><th scope="col">Operation</th><th scope="col">Cost</th></tr></thead><tbody><tr><td>insert, search, starts-with</td><td>O(m), m = key length</td></tr><tr><td>space</td><td>O(total characters stored)</td></tr></tbody></table>
+    <p class="ds-build"><span>In an interview</span>Always build it: no language ships one.</p>
+    <p class="ds-src"><span>Costs from</span><a href="https://en.wikipedia.org/wiki/Trie" target="_blank" rel="noopener">Wikipedia: Trie ↗</a></p>
+  </div>
+  <div class="ds-langs">
+    <div class="ds-impl" data-l="java">
+      <p class="ds-builtin"><span>Java</span>None: build it</p>
+      <pre class="ds-code"><code class="language-java">class TrieNode { Map&lt;Character, TrieNode&gt; next = new HashMap&lt;&gt;(); boolean end; }
+void insert(TrieNode root, String w) {
+    TrieNode n = root;
+    for (char c : w.toCharArray()) n = n.next.computeIfAbsent(c, k -&gt; new TrieNode());
+    n.end = true; }</code></pre>
+      <ul class="ds-gotchas"><li>For lowercase a–z only, <code>TrieNode[] next = new TrieNode[26]</code> indexed by <code>c - &#x27;a&#x27;</code> is faster than a map.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html" target="_blank" rel="noopener">HashMap ↗</a></p>
+    </div>
+    <div class="ds-impl" data-l="python">
+      <p class="ds-builtin"><span>Python</span>None: build it</p>
+      <pre class="ds-code"><code class="language-python">root = {}
+def insert(w):
+    n = root
+    for c in w: n = n.setdefault(c, {})
+    n[&quot;$&quot;] = True          # end-of-word marker</code></pre>
+      <ul class="ds-gotchas"><li>The marker key must never be a real character; a small <code>Node</code> class with <code>children</code> and <code>end</code> avoids the question.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://docs.python.org/3/library/stdtypes.html#dict.setdefault" target="_blank" rel="noopener">dict.setdefault ↗</a></p>
+    </div>
+    <div class="ds-impl" data-l="js">
+      <p class="ds-builtin"><span>JavaScript</span>None: build it</p>
+      <pre class="ds-code"><code class="language-javascript">const root = new Map();
+function insert(w) {
+  let n = root;
+  for (const c of w) { if (!n.has(c)) n.set(c, new Map()); n = n.get(c); }
+  n.set(&quot;$&quot;, true); }   // end-of-word marker</code></pre>
+      <ul class="ds-gotchas"><li><code>for...of</code> over a string walks code points, so an emoji is one step; indexing <code>w[i]</code> walks UTF-16 units.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map" target="_blank" rel="noopener">Map ↗</a></p>
+    </div>
+  </div>
+</article>
+<article class="ds-entry" id="union-find">
+  <div class="ds-about">
+    <h3>Union-find<span class="gl-full">disjoint set union, DSU</span></h3>
+    <p class="gl-def">Tracks which items are in the same group. <code>find</code> returns a group&#x27;s root; <code>union</code> joins two groups by pointing one root at the other.</p>
+    <table class="ds-ops"><thead><tr><th scope="col">Operation</th><th scope="col">Cost</th></tr></thead><tbody><tr><td>find, union, with union by size and path compression</td><td>O(α(n)) amortized, effectively constant</td></tr><tr><td>union by size alone</td><td>O(log n)</td></tr><tr><td>build for n items</td><td>O(n)</td></tr></tbody></table>
+    <p class="ds-build"><span>In an interview</span>Always build it: no language ships one. Use it for connectivity, cycle checks in undirected graphs, and Kruskal&#x27;s algorithm.</p>
+    <p class="ds-src"><span>Costs from</span><a href="https://en.wikipedia.org/wiki/Disjoint-set_data_structure" target="_blank" rel="noopener">Wikipedia: Disjoint-set ↗</a> · <a href="https://algs4.cs.princeton.edu/15uf/" target="_blank" rel="noopener">Algorithms 4e: union-find ↗</a></p>
+  </div>
+  <div class="ds-langs">
+    <div class="ds-impl" data-l="java">
+      <p class="ds-builtin"><span>Java</span>None: build it</p>
+      <pre class="ds-code"><code class="language-java">int[] parent = new int[n], size = new int[n];
+for (int i = 0; i &lt; n; i++) { parent[i] = i; size[i] = 1; }
+int find(int x) { while (parent[x] != x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; }
+boolean union(int a, int b) { a = find(a); b = find(b); if (a == b) return false;
+    if (size[a] &lt; size[b]) { int t = a; a = b; b = t; } parent[b] = a; size[a] += size[b]; return true; }</code></pre>
+      <ul class="ds-gotchas"><li><code>union</code> returning <code>false</code> means the two were already connected: in an undirected graph, that edge closes a cycle.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-10.html" target="_blank" rel="noopener">Arrays (JLS) ↗</a></p>
+    </div>
+    <div class="ds-impl" data-l="python">
+      <p class="ds-builtin"><span>Python</span>None: build it</p>
+      <pre class="ds-code"><code class="language-python">parent, size = list(range(n)), [1] * n
+def find(x):
+    while parent[x] != x:
+        parent[x] = parent[parent[x]]; x = parent[x]   # path halving
+    return x</code></pre>
+      <ul class="ds-gotchas"><li>Prefer the loop to a recursive <code>find</code>: a long chain can hit Python&#x27;s recursion limit (1,000 by default).</li><li><code>union</code>: find both roots, attach the smaller tree under the larger, add the sizes.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://docs.python.org/3/library/stdtypes.html#list" target="_blank" rel="noopener">list ↗</a></p>
+    </div>
+    <div class="ds-impl" data-l="js">
+      <p class="ds-builtin"><span>JavaScript</span>None: build it</p>
+      <pre class="ds-code"><code class="language-javascript">const parent = Array.from({ length: n }, (_, i) =&gt; i);
+const size = new Array(n).fill(1);
+function find(x) {
+  while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; }
+  return x; }</code></pre>
+      <ul class="ds-gotchas"><li><code>new Array(n).fill(1)</code> is safe for numbers; only objects and arrays get shared by <code>fill</code>.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/from" target="_blank" rel="noopener">Array.from ↗</a></p>
+    </div>
+  </div>
+</article>
+<article class="ds-entry" id="graph">
+  <div class="ds-about">
+    <h3>Graph (adjacency list)<span class="gl-full">adjacency list</span></h3>
+    <p class="gl-def">For each vertex, a list of its neighbours (and edge weights). It&#x27;s the default graph representation for BFS, DFS, Dijkstra and topological sort.</p>
+    <table class="ds-ops"><thead><tr><th scope="col">Operation</th><th scope="col">Cost</th></tr></thead><tbody><tr><td>space</td><td>O(V + E)</td></tr><tr><td>list the neighbours of v</td><td>O(degree of v)</td></tr><tr><td>test one edge u–v</td><td>O(degree), or O(1) with a set per vertex</td></tr></tbody></table>
+    <p class="ds-build"><span>In an interview</span>Always build it from the input edges: no language ships a graph type.</p>
+    <p class="ds-src"><span>Costs from</span><a href="https://en.wikipedia.org/wiki/Adjacency_list" target="_blank" rel="noopener">Wikipedia: Adjacency list ↗</a></p>
+  </div>
+  <div class="ds-langs">
+    <div class="ds-impl" data-l="java">
+      <p class="ds-builtin"><span>Java</span>None: list of lists</p>
+      <pre class="ds-code"><code class="language-java">List&lt;List&lt;int[]&gt;&gt; adj = new ArrayList&lt;&gt;();
+for (int i = 0; i &lt; n; i++) adj.add(new ArrayList&lt;&gt;());
+adj.get(u).add(new int[]{v, w});        // edge u -&gt; v with weight w
+for (int[] e : adj.get(u)) { /* e[0] neighbour, e[1] weight */ }</code></pre>
+      <ul class="ds-gotchas"><li>Undirected graph: add both directions.</li><li>Vertices numbered 1..n: allocate n + 1 lists, or subtract 1 on input.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html" target="_blank" rel="noopener">ArrayList ↗</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" target="_blank" rel="noopener">List ↗</a></p>
+    </div>
+    <div class="ds-impl" data-l="python">
+      <p class="ds-builtin"><span>Python</span>None: <code>defaultdict(list)</code></p>
+      <pre class="ds-code"><code class="language-python">from collections import defaultdict
+adj = defaultdict(list)
+for u, v, w in edges: adj[u].append((v, w))
+for v, w in adj[u]: ...</code></pre>
+      <ul class="ds-gotchas"><li>Reading <code>adj[x]</code> creates the key. Looping over <code>adj</code> while reading <code>adj[v]</code> for a new <code>v</code> raises <code>RuntimeError: dictionary changed size during iteration</code>.</li><li>Vertices 0..n−1: <code>[[] for _ in range(n)]</code> works too; never <code>[[]] * n</code>.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://docs.python.org/3/library/collections.html#collections.defaultdict" target="_blank" rel="noopener">defaultdict ↗</a></p>
+    </div>
+    <div class="ds-impl" data-l="js">
+      <p class="ds-builtin"><span>JavaScript</span>None: array of arrays</p>
+      <pre class="ds-code"><code class="language-javascript">const adj = Array.from({ length: n }, () =&gt; []);
+for (const [u, v, w] of edges) adj[u].push([v, w]);
+for (const [v, w] of adj[u]) { /* ... */ }</code></pre>
+      <ul class="ds-gotchas"><li><code>new Array(n).fill([])</code> gives every vertex the same array. Use <code>Array.from</code> as above.</li></ul>
+      <p class="ds-docs"><span>Docs</span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/from" target="_blank" rel="noopener">Array.from ↗</a></p>
+    </div>
+  </div>
+</article>
+  </div>
+</section>
+<section class="gl-group ds-problems" id="problems" aria-labelledby="problems-h">
+  <div class="gl-group-head"><h2 id="problems-h">Problem → structure</h2><span class="gl-n">12 problems</span></div>
+  <p class="gl-note">Twelve interview problems that are also infrastructure building blocks (caches, rate limiters, schedulers), with the structures each one uses. LeetCode numbers; no solutions here.</p>
+  <div class="ds-table-wrap"><table class="ds-ptable"><thead><tr><th scope="col">Problem</th><th scope="col">Structures</th><th scope="col">You build</th></tr></thead><tbody><tr><td><span class="ds-num">146</span>LRU Cache</td><td>Hash map + doubly linked list</td><td>The linked list (Java: <code>LinkedHashMap</code> is the follow-up, not the answer)</td></tr><tr><td><span class="ds-num">460</span>LFU Cache</td><td>Hash maps + a list per frequency</td><td>The per-frequency linked lists</td></tr><tr><td><span class="ds-num">981</span>Time Based Key-Value Store</td><td>Hash map + sorted list, binary search (Java: <code>TreeMap</code>)</td><td>The binary search, in Python and JavaScript</td></tr><tr><td><span class="ds-num">295</span>Find Median from Data Stream</td><td>Two heaps</td><td>JavaScript: the heap</td></tr><tr><td><span class="ds-num">239</span>Sliding Window Maximum</td><td>Deque</td><td>JavaScript: the deque (head index)</td></tr><tr><td>Design: token-bucket rate limiter</td><td>Hash map (one bucket per key)</td><td>The limiter class itself</td></tr><tr><td><span class="ds-num">621</span>Task Scheduler</td><td>Counts (hash map or array) + max-heap</td><td>JavaScript: the heap</td></tr><tr><td><span class="ds-num">1834</span>Single-Threaded CPU</td><td>Sorted array + min-heap</td><td>JavaScript: the heap</td></tr><tr><td><span class="ds-num">2402</span>Meeting Rooms III</td><td>Two min-heaps</td><td>JavaScript: the heap</td></tr><tr><td><span class="ds-num">23</span>Merge k Sorted Lists</td><td>Min-heap</td><td>JavaScript: the heap</td></tr><tr><td><span class="ds-num">743</span>Network Delay Time</td><td>Graph (adjacency list) + min-heap</td><td>The graph; JavaScript: the heap</td></tr><tr><td><span class="ds-num">207 / 210</span>Course Schedule I and II</td><td>Graph (adjacency list) + queue</td><td>The graph</td></tr></tbody></table></div>
+</section>
+<p class="ds-foot">Costs and API names are checked against the Java SE 21 API docs, docs.python.org and MDN; each entry links its pages. Structures no language ships cite a reference for their costs. Also see the <a href="../glossary/">glossary</a> for LLM and serving terms.</p>
+</div></section>
+<footer class="site"><div class="wrap">
+  <span>AI Engineering Labs · learning in public</span>
+  <span><a href="https://github.com/SahilBhati/ai-engineering-labs" target="_blank" rel="noopener">GitHub ↗</a> · <a href="../llms.txt">llms.txt</a></span>
+</div></footer>
+</main>
+</div>
+<script>
+(function(){
+  const root = document.documentElement;
+  const inp = document.getElementById("glFilter"), count = document.getElementById("glCount"), empty = document.getElementById("glEmpty");
+  const entries = [...document.querySelectorAll(".ds-entry")].map(el => ({el, text: el.textContent.toLowerCase()}));
+  const groups = [...document.querySelectorAll(".gl-group:not(.ds-problems)")];
+  const jumps = [...document.querySelectorAll(".gl-jump a")];
+  const picks = [...document.querySelectorAll(".ds-pick")];
+
+  // Language: one attribute on <html> drives the CSS; the choice persists in localStorage.
+  function setLang(l){
+    root.dataset.dsLang = l;
+    for(const b of picks) b.setAttribute("aria-pressed", String(b.dataset.lang === l));
+    try{ localStorage.setItem("ael-ds-lang", l); }catch(e){}
+  }
+  for(const b of picks) b.addEventListener("click", () => setLang(b.dataset.lang));
+  setLang(root.dataset.dsLang || "java");
+
+  // Filter: show entries whose text contains every typed word; hide groups left empty.
+  function apply(){
+    const words = inp.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for(const e of entries){ const ok = words.every(w => e.text.includes(w)); e.el.hidden = !ok; if(ok) shown++; }
+    for(const g of groups) g.hidden = !g.querySelector(".ds-entry:not([hidden])");
+    for(const a of jumps) a.classList.toggle("off", document.querySelector(a.getAttribute("href")).hidden);
+    count.textContent = words.length ? shown + " of " + entries.length + " structures" : entries.length + " structures";
+    empty.hidden = shown > 0;
+  }
+  inp.addEventListener("input", apply);
+  inp.addEventListener("keydown", e => { if(e.key === "Escape"){ inp.value = ""; apply(); } });
+  apply();
+
+  // Where am I: mark the section link under the sticky bar.
+  if("IntersectionObserver" in window){
+    const all = [...document.querySelectorAll(".gl-group")], seen = new Map();
+    const io = new IntersectionObserver(list => {
+      for(const x of list) seen.set(x.target.id, x.isIntersecting);
+      const cur = all.find(g => seen.get(g.id));
+      for(const a of jumps) a.toggleAttribute("aria-current", !!cur && a.getAttribute("href") === "#" + cur.id);
+    }, {rootMargin: "-140px 0px -55% 0px"});
+    all.forEach(g => io.observe(g));
+  }
+})();
+</script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
